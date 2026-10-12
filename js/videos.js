@@ -236,10 +236,13 @@ function renderVideos(html) {
 function courseVideoSection(courseId) {
   const items = videoListFor(courseId);
   if (!items.length) return '';
+  const offline = items.filter((v) => v.local).length;
+  const note = offline
+    ? `Includes ${offline} offline film${offline > 1 ? 's' : ''} recorded by the operator — plays with no network. The FAA training videos below need a connection. Everything else on this platform — all lesson text, diagrams and assessments — works with no network at all.`
+    : `These are remote FAA training videos and need a connection to play. Everything else on this platform — all lesson text, diagrams and assessments — works with no network at all.`;
   return `<div class="section-title"><h2>Video</h2><small>${items.length} verified source${items.length > 1 ? 's' : ''}</small></div>
     <div class="videos">${items.map((v) => videoCard(v.key)).join('')}</div>
-    <p class="videos__note">These are remote FAA training videos and need a connection to play. Everything else on this
-      platform — all lesson text, diagrams and assessments — works with no network at all.</p>`;
+    <p class="videos__note">${note}</p>`;
 }
 
 /* =========================================================================
@@ -294,21 +297,28 @@ function videoLibrarySection() {
      }).join('')}</ul>`).join('');
 
   const total = Object.keys(VIDEO_LIBRARY).length;
+  const localKeys = (typeof LOCAL_VIDEO !== 'undefined' ? Object.keys(LOCAL_VIDEO) : []);
+  const localBlock = localKeys.length
+    ? `<h3 class="vidlib__series">Operator footage — plays offline <small>${localKeys.length} film${localKeys.length > 1 ? 's' : ''}</small></h3>
+       <div class="videos">${localKeys.map((k) => videoCard(k)).join('')}</div>`
+    : '';
+
   const unmapped = Object.keys(VIDEO_COURSES).filter((cid) => !(VIDEO_COURSES[cid] || []).length)
     .map((cid) => {
       const c = courseById(cid);
       return c ? `${c.code} ${c.title}` : cid;
     });
 
-  return `<div class="section-title"><h2>Video library</h2><small>${total} verified source${total > 1 ? 's' : ''}</small></div>
+  return `<div class="section-title"><h2>Video library</h2><small>${total} verified source${total > 1 ? 's' : ''}${localKeys.length ? ` + ${localKeys.length} offline` : ''}</small></div>
     <div class="prose">
-      <p>Every video below was checked and confirmed to resolve to a live, official upload before it was added here. They are
+      <p>Every remote video below was checked and confirmed to resolve to a live, official upload before it was added here. They are
       all <strong>United States Federal Aviation Administration</strong> training material, which means they are written to
       <strong>14 CFR Part 139</strong>. Every card carries that warning. For compliance teaching in South Africa, treat them as
       technique and sequence reference and verify every regulatory point against SACAA/CAAB requirements and your own SOP.</p>
-      <p><strong>These need a connection to play.</strong> Everything else on the platform — all lesson text, all diagrams, all
+      <p><strong>Remote videos need a connection to play.</strong> The operator films above play fully offline. Everything else on the platform — all lesson text, all diagrams, all
       assessments, the whole offline search — works with no network at all.</p>
     </div>
+    ${localBlock}
     ${blocks}
     ${unmapped.length ? `<div class="vidlib__gap">
       <h3 class="vidlib__series">Courses with no verified video source</h3>
