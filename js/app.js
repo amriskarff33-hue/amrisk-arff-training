@@ -100,8 +100,8 @@ function viewHome() {
       <img src="assets/logo.png" alt="AM Risk and Training" class="hero__logo" width="64" height="64">
       <div class="hero__eyebrow">ARFF Excellence · Semper Paratus</div>
       <h1 class="hero__title">Safer Skies ·<br>Stronger Tomorrow</h1>
-      <p class="hero__sub">Real training. Real readiness. Real impact. Twenty-five aviation,
-      airport rescue and fire fighting courses — fully offline.</p>
+      <p class="hero__sub">Real training. Real readiness. Real impact. ${PROGRAMMES.length} training
+      programmes across the ATO's approved course families — fully offline.</p>
       <div class="hero__pillars">
         <span class="hero__pillar">Airports</span>
         <span class="hero__pillar">People</span>
@@ -128,7 +128,8 @@ function viewHome() {
     </div>
 
     <div class="stat-grid">
-      <div class="stat"><b>${CURRICULUM.length}</b><small>Courses</small></div>
+      <div class="stat"><b>${PROGRAMMES.length}</b><small>Programmes</small></div>
+      <div class="stat"><b>${CURRICULUM.length}</b><small>ARFF courses</small></div>
       <div class="stat"><b>${fmtMinutes(TOTAL_MINUTES).replace(' ', '&nbsp;')}</b><small>Curriculum</small></div>
       <div class="stat"><b>${ready.authored}<small style="font-size:.7rem">/${ready.total}</small></b><small>Lessons written</small></div>
       <div class="stat"><b>${CURRICULUM.length - PENDING_REVIEW.length}</b><small>SME approved</small></div>
@@ -143,6 +144,9 @@ function viewHome() {
       </p>
     </div>
 
+    <div class="section-title"><h2>Programmes</h2><small>${PROGRAMMES.length} training families</small></div>
+    ${PROGRAMMES.map(programmeCard).join('')}
+
     <div class="section-title"><h2>Start here</h2><small>Foundation track</small></div>
     ${courseCard(CURRICULUM[0])}
     ${courseCard(CURRICULUM[1])}
@@ -155,12 +159,87 @@ function viewHome() {
 }
 
 function viewLearn() {
+  return `<h1>Catalogue</h1>${catalogueBody()}`;
+}
+
+/* ── Programmes ─────────────────────────────────────────────────────── */
+
+function programmeCard(p) {
+  const live = p.status === 'live';
+  const count = programmeCourseCount(p);
+  const prog = live ? overallProgress(CURRICULUM) : null;
+
+  return `
+    <button class="course programme" data-go="programme:${p.id}" style="--track:${p.colour}">
+      <div class="course__top">
+        <span class="course__code">${live ? 'Live' : 'In build'}</span>
+        <span class="course__name">${esc(p.name)}</span>
+      </div>
+      <p class="programme__blurb">${esc(p.blurb)}</p>
+      <div class="course__meta">
+        <span class="pill">${count} course${count === 1 ? '' : 's'}</span>
+        ${live ? '<span class="pill pill--pass">Available offline</span>'
+               : '<span class="pill pill--draft">Lessons in build</span>'}
+      </div>
+      ${live ? meter(prog.headline, prog.headline >= 100) : ''}
+    </button>`;
+}
+
+function viewProgrammes() {
+  const live = PROGRAMMES.filter((p) => p.status === 'live').length;
+  const build = PROGRAMMES.length - live;
+  return `
+    <h1>Training programmes</h1>
+    <p class="detail__summary">The ATO's approved course families, grouped so a learner picks a
+    programme first and then a course. ${live} programme${live === 1 ? ' is' : 's are'} live in the
+    platform today; ${build} ${build === 1 ? 'is' : 'are'} approved and in build.</p>
+    ${PROGRAMMES.map(programmeCard).join('')}`;
+}
+
+function viewProgramme(id) {
+  const p = programmeById(id);
+  if (!p) return notFound('That programme does not exist.');
+
+  if (p.curriculum) {
+    return `
+      <span class="detail__code" style="--track:${p.colour}">Programme · Live</span>
+      <h1>${esc(p.name)}</h1>
+      <p class="detail__summary">${esc(p.blurb)}</p>
+      ${catalogueBody()}`;
+  }
+
+  const list = (p.courses || []).map((c) => `
+    <div class="course course--static" style="--track:${p.colour}">
+      <div class="course__top">
+        <span class="course__code">Approved ${esc(c.approved)}</span>
+        <span class="course__name">${esc(c.title)}</span>
+      </div>
+      <div class="course__meta">
+        <span class="pill pill--draft">In build</span>
+        <span class="pill">SACAA-approved course</span>
+      </div>
+    </div>`).join('');
+
+  return `
+    <span class="detail__code" style="--track:${p.colour}">Programme · In build</span>
+    <h1>${esc(p.name)}</h1>
+    <p class="detail__summary">${esc(p.blurb)}</p>
+    <div class="card card--tight">
+      <p style="color:var(--text-2);font-size:.84rem;margin:0">
+        These courses are approved on the ATO operations specification. Each one is authored and
+        SME-reviewed before it is published here, so a course appears with its lessons only when
+        that review is done. Nothing is shown as complete before it is.
+      </p>
+    </div>
+    ${list}`;
+}
+
+function catalogueBody() {
   const groups = coursesByTrack();
   const chips = Object.entries(TRACKS).map(([k, t]) =>
     `<button class="chip" data-track-filter="${k}">${esc(t.name)} <span style="opacity:.6">${(groups[k] || []).length}</span></button>`).join('');
 
   return `
-    <h1>Catalogue</h1>
     <input class="search" id="courseSearch" type="search" placeholder="Search courses, outcomes, standards…"
            autocomplete="off" aria-label="Search courses">
     <div class="filters" role="group" aria-label="Filter by track">
@@ -747,11 +826,17 @@ function render() {
   navBack.hidden = parts.length <= 1;
 
   if (tab === 'home')            { view.innerHTML = viewHome(); sub.textContent = 'Aviation & ARFF Training'; }
-  else if (tab === 'learn')      { view.innerHTML = viewLearn(); sub.textContent = 'Course catalogue'; wireLearnFilters(); }
+  else if (tab === 'learn')      { view.innerHTML = viewProgrammes(); sub.textContent = 'Training programmes'; }
   else if (tab === 'progress')   { view.innerHTML = viewProgress(); sub.textContent = 'Progress & record'; }
   else if (tab === 'videos')     { view.innerHTML = videoLibrarySection(); sub.textContent = 'Video library'; }
   else if (tab === 'standards') { view.innerHTML = standardsSection(); sub.textContent = 'South African regulatory basis'; }
   else if (tab === 'coach')      { view.innerHTML = viewCoach(); sub.textContent = 'Offline curriculum search'; }
+  else if (tab === 'programme')  {
+    const p = programmeById(parts[1]);
+    view.innerHTML = viewProgramme(parts[1]);
+    sub.textContent = p ? p.name : 'Programme';
+    if (p && p.curriculum) wireLearnFilters();
+  }
   else if (tab === 'course')     { view.innerHTML = viewCourse(parts[1]); sub.textContent = 'Course'; }
   else if (tab === 'lesson')     { view.innerHTML = viewLesson(parts[1], parts[2]); sub.textContent = 'Lesson'; }
   else if (tab === 'quiz') {
@@ -762,7 +847,7 @@ function render() {
   }
   else { view.innerHTML = notFound('Page not found.'); sub.textContent = 'Not found'; }
 
-  syncTabs(TABS.includes(tab) ? tab : 'home');
+  syncTabs(TABS.includes(tab) ? tab : (tab === 'programme' ? 'learn' : 'home'));
   view.scrollTop = 0;
   window.scrollTo(0, 0);
   view.focus({ preventScroll: true });
