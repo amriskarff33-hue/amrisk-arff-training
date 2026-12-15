@@ -585,14 +585,34 @@ function viewProgress() {
 }
 
 function viewCoach() {
+  const voice = profVoiceAvailable();
+  const online = navigator.onLine;
+  const micReady = voice && online;
   return `
-    <h1>Coach</h1>
+    <h1>Prof</h1>
     <div class="coach">
+      <div class="prof__head">
+        <div class="prof__avatar" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9.5 12 5l9 4.5-9 4.5z"/><path d="M7 11.8V16c0 1.4 2.2 2.5 5 2.5s5-1.1 5-2.5v-4.2"/>
+          </svg>
+        </div>
+        <div class="prof__id">
+          <strong>Prof</strong>
+          <small id="profStatus">${esc(profStatusText())}</small>
+        </div>
+        <button class="prof__speak" data-speak aria-pressed="${speakEnabled() ? 'true' : 'false'}"
+                aria-label="Read answers aloud" title="Read answers aloud">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6"/><path d="M18 6.8a7.4 7.4 0 0 1 0 10.4"/>
+          </svg>
+        </button>
+      </div>
+
       <div class="coach__q">
-        <h2 style="margin-bottom:6px">Ask the curriculum</h2>
         <p style="font-size:.86rem;color:var(--text-2);margin:0">
-          Searches all 25 courses — outcomes, lessons and governing standards — and points you
-          to what covers your question. Runs entirely on this device.
+          Ask about any of the 25 ARFF courses. I answer from the course books on this device;
+          with a connection you can talk to me instead of typing.
         </p>
       </div>
 
@@ -609,14 +629,28 @@ function viewCoach() {
 
       <textarea class="coach__input" id="coachInput" placeholder="e.g. What are the agent requirements for a higher level?"
                 aria-label="Your question"></textarea>
-      <button class="btn btn--primary btn--block" data-ask>Search the curriculum</button>
+
+      <div class="prof__actions">
+        <button class="prof__mic" data-mic ${micReady ? '' : 'disabled'}
+                aria-pressed="false" aria-label="Ask by voice">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="3" width="6" height="11" rx="3"/><path d="M6 11.5a6 6 0 0 0 12 0"/><path d="M12 17.5V21"/><path d="M9 21h6"/>
+          </svg>
+          <span>Tap to talk</span>
+        </button>
+        <button class="btn btn--primary" data-ask>Ask</button>
+      </div>
+      <p class="prof__hint" id="profHint">${esc(profHintText())}</p>
+
       <div id="coachOut" style="margin-top:16px"></div>
 
       <div class="coach__disclaimer">
-        <strong>This is an offline index, not a language model.</strong> It can only find what is
-        already written in the 25 courses — it will not reason, calculate or improvise, and it
-        will never invent an answer. Most lessons are still drafts, so treat what it finds as
-        study material. For operational decisions, use your controlled documents and SOPs.
+        <strong>Offline this is an index of the course books, not a language model.</strong>
+        It can only find what is already written in the 25 courses — it will not reason,
+        calculate or improvise, and it will never invent an answer. Voice input uses your
+        browser's speech service and needs a connection; the audio may leave this device.
+        The course material itself never does. Most lessons are still drafts, so treat what
+        it finds as study material. For operational decisions, use your controlled documents and SOPs.
       </div>
     </div>`;
 }
@@ -652,6 +686,117 @@ function answerFromIndex(question) {
 
   hits.sort((a, b) => b.score - a.score);
   return hits.slice(0, 4);
+}
+
+/* ── Prof voice ─────────────────────────────────────────────────────── */
+
+const SPEAK_KEY = 'amrisk.arff.speak';
+let profRec = null;
+
+function profVoiceAvailable() {
+  return Boolean(window.SpeechRecognition || window.webkitSpeechRecognition);
+}
+
+function speakEnabled() {
+  try { return localStorage.getItem(SPEAK_KEY) === '1'; } catch { return false; }
+}
+
+function setSpeakEnabled(on) {
+  try { localStorage.setItem(SPEAK_KEY, on ? '1' : '0'); } catch {}
+}
+
+function profStatusText() {
+  if (!profVoiceAvailable()) return 'Voice input is not supported in this browser · books still work offline';
+  return navigator.onLine ? 'Online · tap the mic and talk' : 'Offline · answering from the course books';
+}
+
+function profHintText() {
+  if (!profVoiceAvailable()) return 'Voice input is not available in this browser. Type your question instead.';
+  if (!navigator.onLine) return 'Voice input needs a connection. Offline, type your question — the course books are all here.';
+  return 'Tap the mic and speak; your words are searched against the course books.';
+}
+
+function updateProfStatus() {
+  const s = document.getElementById('profStatus');
+  const h = document.getElementById('profHint');
+  const mic = document.querySelector('[data-mic]');
+  if (s) s.textContent = profStatusText();
+  if (h) h.textContent = profHintText();
+  if (mic) mic.disabled = !(profVoiceAvailable() && navigator.onLine);
+}
+
+/** Read an answer aloud. Speech synthesis generally runs on-device, so this
+    keeps working offline even though speech *input* needs a connection. */
+function profSpeak(text) {
+  if (!('speechSynthesis' in window)) return;
+  const clean = String(text || '').replace(/\s+/g, ' ').trim();
+  if (!clean) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(clean.slice(0, 420));
+  u.lang = navigator.language || 'en-GB';
+  u.rate = 1.02;
+  window.speechSynthesis.speak(u);
+}
+
+function askProf(question) {
+  const q = String(question || '').trim();
+  if (!q) { document.getElementById('coachInput')?.focus(); return; }
+  renderCoachAnswer(q);
+  if (!speakEnabled()) return;
+  const hits = answerFromIndex(q);
+  if (!hits.length) { profSpeak(`Nothing in the course books covers ${q} yet.`); return; }
+  const first = hits[0].c;
+  profSpeak(`${hits.length} course${hits.length > 1 ? 's' : ''} cover that. The closest is ${first.title}. ${first.summary}`);
+}
+
+function startProfListening() {
+  const input = document.getElementById('coachInput');
+  const mic = document.querySelector('[data-mic]');
+  if (!input || !mic) return;
+
+  // A second tap stops the recording that is already running.
+  if (profRec) { try { profRec.stop(); } catch {} return; }
+
+  if (!profVoiceAvailable()) return;
+  if (!navigator.onLine) {
+    say('Voice input needs a connection. Offline, type your question — the course books are on this device.', 'warn');
+    return;
+  }
+
+  const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const rec = new Rec();
+  rec.interimResults = true;
+  rec.continuous = false;
+
+  rec.onresult = (ev) => {
+    let text = '';
+    for (let i = ev.resultIndex; i < ev.results.length; i++) text += ev.results[i][0].transcript;
+    input.value = text.trim();
+  };
+  rec.onerror = (ev) => {
+    mic.classList.remove('is-listening');
+    mic.setAttribute('aria-pressed', 'false');
+    profRec = null;
+    if (ev.error === 'not-allowed') say('Microphone permission was declined. You can still type your question.', 'warn');
+    else if (ev.error === 'network') say('Voice input needs a connection. Offline, type your question.', 'warn');
+    else if (ev.error !== 'aborted' && ev.error !== 'no-speech') say('Voice input stopped: ' + ev.error, 'warn');
+  };
+  rec.onend = () => {
+    mic.classList.remove('is-listening');
+    mic.setAttribute('aria-pressed', 'false');
+    profRec = null;
+    if (input.value.trim()) askProf(input.value.trim());
+  };
+
+  profRec = rec;
+  mic.classList.add('is-listening');
+  mic.setAttribute('aria-pressed', 'true');
+  try { rec.start(); }
+  catch {
+    profRec = null;
+    mic.classList.remove('is-listening');
+    mic.setAttribute('aria-pressed', 'false');
+  }
 }
 
 function renderCoachAnswer(q) {
@@ -822,6 +967,10 @@ function render() {
   if (key === currentRoute) return;
   currentRoute = key;
 
+  // Leaving a page stops any speech or dictation still running.
+  if (window.speechSynthesis) { try { window.speechSynthesis.cancel(); } catch {} }
+  if (profRec) { try { profRec.abort(); } catch {} profRec = null; }
+
   const sub = appbarSub;
   navBack.hidden = parts.length <= 1;
 
@@ -830,7 +979,7 @@ function render() {
   else if (tab === 'progress')   { view.innerHTML = viewProgress(); sub.textContent = 'Progress & record'; }
   else if (tab === 'videos')     { view.innerHTML = videoLibrarySection(); sub.textContent = 'Video library'; }
   else if (tab === 'standards') { view.innerHTML = standardsSection(); sub.textContent = 'South African regulatory basis'; }
-  else if (tab === 'coach')      { view.innerHTML = viewCoach(); sub.textContent = 'Offline curriculum search'; }
+  else if (tab === 'coach')      { view.innerHTML = viewCoach(); sub.textContent = 'Training assistant'; }
   else if (tab === 'programme')  {
     const p = programmeById(parts[1]);
     view.innerHTML = viewProgramme(parts[1]);
@@ -973,15 +1122,25 @@ view.addEventListener('click', async (e) => {
   if (suggest) {
     const input = document.getElementById('coachInput');
     input.value = suggest.dataset.suggest;
-    renderCoachAnswer(input.value);
+    askProf(input.value);
     input.focus();
+    return;
+  }
+
+  if (e.target.closest('[data-mic]')) { startProfListening(); return; }
+
+  const speakBtn = e.target.closest('[data-speak]');
+  if (speakBtn) {
+    const on = !speakEnabled();
+    setSpeakEnabled(on);
+    speakBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    if (!on && 'speechSynthesis' in window) window.speechSynthesis.cancel();
     return;
   }
 
   if (e.target.closest('[data-ask]')) {
     const input = document.getElementById('coachInput');
-    if (!input.value.trim()) { input.focus(); return; }
-    renderCoachAnswer(input.value);
+    askProf(input.value);
     return;
   }
 });
@@ -1007,6 +1166,10 @@ view.addEventListener('change', (e) => {
     reader.readAsText(file);
   }
 });
+
+/* Prof's status follows the connection: voice input needs one, the books do not. */
+window.addEventListener('online', updateProfStatus);
+window.addEventListener('offline', updateProfStatus);
 
 window.addEventListener('hashchange', render);
 

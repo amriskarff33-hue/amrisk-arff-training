@@ -570,6 +570,54 @@ html[data-theme="day"] .hero { background: linear-gradient(155deg, var(--navy) 0
   color: var(--text-2);
 }
 
+/* ── Prof voice assistant ───────────────────────────────────────────── */
+.prof__head { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.prof__avatar {
+  width: 46px; height: 46px; flex: none; border-radius: 50%;
+  display: grid; place-items: center; color: #fff;
+  background: linear-gradient(145deg, #B36B51, #835552);
+  box-shadow: 0 0 0 4px color-mix(in srgb, #B36B51 18%, transparent);
+}
+.prof__avatar svg { width: 24px; height: 24px; }
+.prof__id { flex: 1; min-width: 0; }
+.prof__id strong { display: block; font-size: 1rem; }
+.prof__id small { color: var(--text-3); font-size: .74rem; }
+.prof__speak {
+  width: 40px; height: 40px; flex: none; border-radius: 50%;
+  border: 1px solid var(--line); background: var(--surface-2);
+  color: var(--text-2); display: grid; place-items: center; cursor: pointer;
+}
+.prof__speak[aria-pressed="true"] {
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 60%, transparent);
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface-2));
+}
+.prof__speak svg { width: 19px; height: 19px; }
+.prof__actions { display: flex; gap: 9px; margin-bottom: 10px; }
+.prof__actions .btn { flex: none; }
+.prof__mic {
+  flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: var(--tap); padding: 0 16px;
+  border-radius: 11px; border: 1px solid var(--line);
+  background: var(--surface-2); color: var(--text);
+  font: inherit; font-weight: 650; cursor: pointer;
+}
+.prof__mic svg { width: 18px; height: 18px; }
+.prof__mic:disabled { opacity: .45; cursor: not-allowed; }
+.prof__mic.is-listening {
+  color: var(--fail);
+  border-color: color-mix(in srgb, var(--fail) 65%, transparent);
+  animation: profPulse 1.3s ease-in-out infinite;
+}
+@keyframes profPulse {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--fail) 30%, transparent); }
+  50%      { box-shadow: 0 0 0 9px transparent; }
+}
+.prof__hint { font-size: .74rem; color: var(--text-3); margin: 0 0 14px; }
+@media (prefers-reduced-motion: reduce) {
+  .prof__mic.is-listening { animation: none; }
+}
+
 /* ── Empty state ─────────────────────────────────────────────────────── */
 .empty { text-align: center; padding: 44px 20px; color: var(--text-3); }
 .empty svg { width: 40px; height: 40px; opacity: .4; margin-bottom: 12px; }
