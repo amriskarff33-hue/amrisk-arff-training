@@ -93,68 +93,128 @@ function viewHome() {
   const resume = CURRICULUM.find((c) => {
     const p = courseProgress(c);
     return !p.complete && (p.done > 0 || p.attempts > 0);
-  });
+  }) || CURRICULUM[0];
 
   return `
     <section class="hero">
-      <img src="assets/logo.png" alt="AM Risk and Training" class="hero__logo" width="64" height="64">
-      <div class="hero__eyebrow">ARFF Excellence · Semper Paratus</div>
-      <h1 class="hero__title">Safer Skies ·<br>Stronger Tomorrow</h1>
-      <p class="hero__sub">Real training. Real readiness. Real impact. ${PROGRAMMES.length} training
-      programmes across the ATO's approved course families — fully offline.</p>
-      <div class="hero__pillars">
-        <span class="hero__pillar">Airports</span>
-        <span class="hero__pillar">People</span>
-        <span class="hero__pillar">Communities</span>
+      <img class="hero__photo" src="media/1-436-110-arff-3.jpg" alt=""
+           aria-hidden="true" width="1200" height="508" fetchpriority="high">
+      <div class="hero__inner">
+        <p class="hero__kicker">Training · Operations · Readiness</p>
+        <h1 class="hero__title">Welcome to<br>AM Risk and Training</h1>
+        <p class="hero__sub">Train today. For a safer tomorrow. ${PROGRAMMES.length} training
+          programmes and ${CURRICULUM.length} SACAA-approved ARFF courses, carried on this
+          device — with or without a signal.</p>
+        <div class="hero__pillars">
+          <span class="hero__pillar">Airports</span>
+          <span class="hero__pillar">People</span>
+          <span class="hero__pillar">Communities</span>
+        </div>
       </div>
     </section>
 
-    <div class="card">
-      <div class="ring">
-        ${ring(o.headline, 'overall')}
-        <div class="ring__meta">
-          <strong>${name ? esc(name) : 'Welcome'}</strong>
-          ${name
-            ? `You're building a safer tomorrow.`
-            : `Hi there — set your name in Progress and your record follows you.`}
-          <br>${o.doneModules} of ${o.totalModules} lessons · ${o.passedCourses} of ${o.courseTotal} courses passed
-          <br>${fmtMinutes(o.minutesDone)} of ${fmtMinutes(o.minutesTotal)} studied
+    <div class="dash">
+      <div class="dash__main">
+        <div class="card procard">
+          <div class="ring">
+            ${ring(o.headline, 'overall')}
+            <div class="ring__meta">
+              <strong>${name ? esc(name) : 'Welcome aboard'}</strong>
+              ${name ? `You're building a safer tomorrow.`
+                     : `Set your name in Progress and your record follows you.`}
+              <br>${o.doneModules} of ${o.totalModules} lessons · ${o.passedCourses} of ${o.courseTotal} courses passed
+              <br>${fmtMinutes(o.minutesDone)} of ${fmtMinutes(o.minutesTotal)} studied
+            </div>
+          </div>
+          <div class="procard__continue">
+            <button class="btn btn--primary btn--block" data-go="course:${resume.id}">
+              ${o.doneModules ? 'Continue' : 'Start'} — ${esc(resume.code)}
+            </button>
+          </div>
         </div>
+
+        <div class="section-title">
+          <h2>Programmes</h2>
+          <small>${PROGRAMMES.length} families</small>
+        </div>
+        <div class="tiles">${PROGRAMMES.map(programmeTile).join('')}</div>
       </div>
-      ${resume ? `<div class="btn-row">
-        <button class="btn btn--primary btn--block" data-go="course:${resume.id}">
-          Continue — ${esc(resume.code)}
-        </button></div>` : ''}
+
+      <aside class="dash__aside">
+        ${profCard()}
+        <div class="card card--tight">
+          <h3 style="font-size:.9rem;margin-bottom:7px">Where the work stands</h3>
+          <p style="color:var(--text-2);font-size:.78rem;margin:0 0 12px;line-height:1.5">
+            ${ready.authored} of ${ready.total} ARFF lessons are written and mapped to the
+            approved syllabus. The other programmes are approved and in build.
+            ${CURRICULUM.length - PENDING_REVIEW.length} of ${CURRICULUM.length} courses have
+            had SME sign-off.
+          </p>
+          <button class="btn btn--block" data-tab-go="learn">Browse every programme</button>
+        </div>
+      </aside>
     </div>
 
-    <div class="stat-grid">
-      <div class="stat"><b>${PROGRAMMES.length}</b><small>Programmes</small></div>
-      <div class="stat"><b>${CURRICULUM.length}</b><small>ARFF courses</small></div>
-      <div class="stat"><b>${fmtMinutes(TOTAL_MINUTES).replace(' ', '&nbsp;')}</b><small>Curriculum</small></div>
-      <div class="stat"><b>${ready.authored}<small style="font-size:.7rem">/${ready.total}</small></b><small>Lessons written</small></div>
-      <div class="stat"><b>${CURRICULUM.length - PENDING_REVIEW.length}</b><small>SME approved</small></div>
-    </div>
+    <footer class="dash__footer">
+      <span>Airports</span><span>People</span><span>Communities</span>
+      <span>A safer tomorrow</span>
+      <em>Semper Paratus</em>
+    </footer>`;
+}
 
-    <div class="card card--tight">
-      <h3>Your training journey</h3>
-      <p style="color:var(--text-2);font-size:.86rem;margin-bottom:0">
-        Teach, assess, support. Every course carries its learning outcomes, the standards it
-        rests on, and an assessment. Work through a course, sit the assessment, and your
-        record is saved on this device — no internet, no account.
-      </p>
-    </div>
+/* One icon per programme family. Line icons, drawn from geometry rather than
+   traced, so they stay legible at 30px and cost almost nothing to cache. */
+const PROGRAMME_ICONS = {
+  arff: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.2c2.7 3.2 5.8 5.5 5.8 9.2a5.8 5.8 0 0 1-11.6 0c0-2.4 1.5-4.4 3.2-5.8.3 1.7 1.2 2.7 2.4 3.3"/></svg>`,
+  'firefighting-core': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17V9.6h8l3 3.6h5V17"/><circle cx="7.4" cy="17.6" r="1.9"/><circle cx="17.2" cy="17.6" r="1.9"/><path d="M11 13.2h2.2"/></svg>`,
+  'airport-ops': `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.6c.92 0 1.5.85 1.5 1.95v4.9l7.3 4.25v2.15l-7.3-2.25v4.2l2.5 1.9v1.7L12 20.1l-4 1.3v-1.7l2.5-1.9v-4.2L3.2 15.85V13.7l7.3-4.25v-4.9c0-1.1.58-1.95 1.5-1.95Z"/></svg>`,
+  'fire-officer': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.2s7-3.3 7-8.9V6.1L12 3.3 5 6.1v6.2c0 5.6 7 8.9 7 8.9Z"/><path d="m12 8.4 1.2 2.4 2.6.4-1.9 1.8.45 2.6L12 14.4l-2.35 1.2.45-2.6-1.9-1.8 2.6-.4Z"/></svg>`,
+  hazmat: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.8 21 20H3z"/><path d="M12 9.6v4.6"/><circle cx="12" cy="17.2" r=".95" fill="currentColor" stroke="none"/></svg>`,
+  'flight-crew': `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.1"/><path d="M12 3.4v2.3M12 18.3v2.3M4.6 7.9l2 1.15M17.4 14.95l2 1.15M4.6 16.1l2-1.15M17.4 9.05l2-1.15"/></svg>`,
+  wildlife: `<svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="6.6" cy="9.4" rx="1.85" ry="2.2"/><ellipse cx="10.9" cy="7.1" rx="1.85" ry="2.2"/><ellipse cx="15.4" cy="7.7" rx="1.85" ry="2.2"/><ellipse cx="18.7" cy="11" rx="1.7" ry="2"/><path d="M8 18.4c0-2.4 2-4.4 4.4-4.4s4.4 2 4.4 4.4c0 2-2 3.1-4.4 3.1S8 20.4 8 18.4Z"/></svg>`
+};
 
-    <div class="section-title"><h2>Programmes</h2><small>${PROGRAMMES.length} training families</small></div>
-    ${PROGRAMMES.map(programmeCard).join('')}
+function programmeTile(p) {
+  const live = p.status === 'live';
+  const count = programmeCourseCount(p);
+  return `
+    <button class="tile" data-go="programme:${p.id}" style="--track:${p.colour}">
+      <span class="tile__top">
+        <span class="tile__icon" aria-hidden="true">${PROGRAMME_ICONS[p.id] || ''}</span>
+        <span class="tile__badge${live ? ' tile__badge--live' : ''}">${live ? 'Live' : 'In build'}</span>
+      </span>
+      <span class="tile__body">
+        <span class="tile__name">${esc(p.name)}</span>
+        <span class="tile__meta">${count} course${count === 1 ? '' : 's'}</span>
+      </span>
+      <span class="tile__chev" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor"
+          stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+    </button>`;
+}
 
-    <div class="section-title"><h2>Start here</h2><small>Foundation track</small></div>
-    ${courseCard(CURRICULUM[0])}
-    ${courseCard(CURRICULUM[1])}
-    ${courseCard(CURRICULUM[2])}
-
-    <div class="section-title"><h2>Browse all</h2><small>${CURRICULUM.length} courses</small></div>
-    <div class="btn-row">
-      <button class="btn btn--block" data-tab-go="learn">Open the catalogue</button>
+/* Prof is a presenter, not a claim. Everything he says comes from the course
+   books in this build; only his voice needs a connection. */
+function profCard() {
+  return `
+    <div class="profcard">
+      <img class="profcard__photo" src="assets/prof.webp" width="700" height="561"
+           alt="Prof, the training guide">
+      <div class="profcard__body">
+        <div class="profcard__label">Training assistant</div>
+        <h2>Hi, I'm Prof — your training guide.</h2>
+        <p>Ask me about ARFF, airport operations or what to study next. I answer from the
+        course books on this device, and I can read the answer back to you.</p>
+        <button class="btn btn--primary btn--block" data-tab-go="coach">
+          <svg viewBox="0 0 24 24" aria-hidden="true" style="width:17px;height:17px">
+            <path d="M20.5 11.5a8.5 8.5 0 0 1-12.4 7.6L3.5 20.5l1.4-4.6A8.5 8.5 0 1 1 20.5 11.5Z"
+              fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          </svg>
+          Chat with Prof
+        </button>
+        <p class="profcard__note">Voice needs a connection. The course books never do.</p>
+      </div>
     </div>`;
 }
 
@@ -593,9 +653,7 @@ function viewCoach() {
     <div class="coach">
       <div class="prof__head">
         <div class="prof__avatar" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 9.5 12 5l9 4.5-9 4.5z"/><path d="M7 11.8V16c0 1.4 2.2 2.5 5 2.5s5-1.1 5-2.5v-4.2"/>
-          </svg>
+          <img src="assets/prof.webp" alt="" width="700" height="561">
         </div>
         <div class="prof__id">
           <strong>Prof</strong>
@@ -997,6 +1055,8 @@ function render() {
   else { view.innerHTML = notFound('Page not found.'); sub.textContent = 'Not found'; }
 
   syncTabs(TABS.includes(tab) ? tab : (tab === 'programme' ? 'learn' : 'home'));
+  // Only the dashboard uses the wider canvas; lessons keep the reading measure.
+  view.classList.toggle('view--wide', tab === 'home');
   view.scrollTop = 0;
   window.scrollTo(0, 0);
   view.focus({ preventScroll: true });

@@ -202,8 +202,13 @@ html[data-theme="night"] .i-sun, html[data-theme="day"] .i-moon { display: none;
   transition: color .16s;
 }
 .tab svg { width: 22px; height: 22px; }
+.tab span { white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
 .tab.is-active { color: var(--accent); }
 .tab:active { opacity: .6; }
+@media (max-width: 430px) {
+  .tab { font-size: .55rem; letter-spacing: .01em; gap: 2px; }
+  .tab svg { width: 20px; height: 20px; }
+}
 
 /* ── View container ──────────────────────────────────────────────────── */
 .view {
@@ -225,36 +230,168 @@ html[data-theme="night"] .i-sun, html[data-theme="day"] .i-moon { display: none;
   background: var(--warn); color: #1A1206;
 }
 
-/* ── Hero ────────────────────────────────────────────────────────────── */
+/* ── Dashboard hero ──────────────────────────────────────────────────── */
+/* A photographed hero, not a painted one. The image is an operator training
+   photograph from the drive, scrimmed hard enough that white text keeps its
+   contrast on a phone in daylight. */
 .hero {
-  position: relative; overflow: hidden;
+  position: relative; overflow: hidden; isolation: isolate;
+  display: flex; align-items: flex-end;
+  min-height: 240px;
+  margin: 0 0 16px;
   border-radius: var(--radius);
-  padding: 22px 20px;
-  margin-bottom: 18px;
-  background:
-    radial-gradient(120% 130% at 88% 6%, rgba(179,107,81,.30) 0%, transparent 58%),
-    linear-gradient(155deg, var(--navy) 0%, var(--midnight) 62%);
   border: 1px solid var(--line-soft);
+  background: linear-gradient(160deg, var(--navy) 0%, var(--midnight) 68%);
   box-shadow: var(--shadow);
 }
-.hero::after {
-  content: ""; position: absolute; inset: 0;
-  background: linear-gradient(105deg, transparent 42%, rgba(208,138,106,.10) 50%, transparent 58%);
-  pointer-events: none;
+.hero__photo {
+  position: absolute; inset: 0; z-index: -2;
+  width: 100%; height: 100%;
+  object-fit: cover; object-position: 50% 8%;
+  opacity: .95;
+  filter: saturate(1.05) contrast(1.03);
 }
-html[data-theme="day"] .hero { background: linear-gradient(155deg, var(--navy) 0%, var(--navy-lift) 100%); }
-.hero__logo { display: block; width: 64px; height: 64px; object-fit: contain; margin-bottom: 12px; }
-.hero__eyebrow {
-  font-size: .64rem; letter-spacing: .26em; text-transform: uppercase;
-  color: var(--accent); font-weight: 700; margin-bottom: 9px;
+.hero::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background:
+    linear-gradient(96deg, rgba(5,18,35,.97) 0%, rgba(5,18,35,.90) 30%, rgba(5,18,35,.34) 62%, rgba(5,18,35,.66) 100%),
+    linear-gradient(0deg, rgba(5,18,35,.97) 0%, rgba(5,18,35,0) 58%);
 }
-.hero__title { font-size: 1.5rem; font-weight: 800; margin: 0 0 4px; color: #fff; }
-.hero__sub { color: #B9CBDE; font-size: .86rem; margin: 0 0 16px; max-width: 46ch; }
-.hero__pillars { display: flex; flex-wrap: wrap; gap: 7px; }
+.hero__inner { position: relative; width: 100%; padding: 20px; }
+.hero__kicker {
+  display: flex; align-items: center; gap: 9px; margin: 0 0 9px;
+  font-size: .55rem; font-weight: 800; letter-spacing: .22em;
+  text-transform: uppercase; color: rgba(227,183,126,.92);
+}
+.hero__kicker::after {
+  content: ""; flex: 0 0 44px; height: 1px;
+  background: color-mix(in srgb, var(--gold) 62%, transparent);
+}
+.hero__title {
+  font-size: 1.6rem; font-weight: 800; line-height: 1.07;
+  letter-spacing: -.02em; color: #fff; margin: 0 0 8px; text-wrap: balance;
+}
+.hero__sub { color: #C4D5E6; font-size: .84rem; margin: 0 0 14px; max-width: 50ch; }
+.hero__pillars { display: flex; flex-wrap: wrap; gap: 6px; }
 .hero__pillar {
-  font-size: .64rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
-  padding: 5px 11px; border-radius: 999px;
-  background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.13); color: #CFE0EE;
+  font-size: .6rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+  padding: 4px 10px; border-radius: 999px;
+  background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); color: #CFE0EE;
+}
+html[data-theme="day"] .hero::before {
+  background:
+    linear-gradient(96deg, rgba(5,18,35,.94) 0%, rgba(5,18,35,.80) 34%, rgba(5,18,35,.30) 68%, rgba(5,18,35,.70) 100%),
+    linear-gradient(0deg, rgba(5,18,35,.94) 0%, rgba(5,18,35,0) 62%);
+}
+
+/* ── Dashboard layout ────────────────────────────────────────────────── */
+.dash { display: grid; gap: 16px; }
+.dash__main { min-width: 0; }
+.dash__aside { display: grid; gap: 12px; align-content: start; }
+.dash .section-title:first-of-type { margin-top: 4px; }
+.procard { margin-bottom: 0; }
+.procard__continue { margin-top: 14px; }
+
+/* ── Programme tiles ─────────────────────────────────────────────────── */
+.tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.tile {
+  position: relative; overflow: hidden;
+  display: flex; flex-direction: column; gap: 12px;
+  width: 100%; min-height: 152px; padding: 13px 13px 14px;
+  text-align: left; cursor: pointer;
+  border-radius: var(--radius); border: 1px solid var(--line-soft);
+  background:
+    radial-gradient(130% 100% at 100% 0%, color-mix(in srgb, var(--track) 26%, transparent) 0%, transparent 60%),
+    linear-gradient(168deg, var(--surface-2) 0%, var(--surface) 64%);
+  transition: transform .14s ease, border-color .14s ease, box-shadow .14s ease;
+}
+.tile:hover, .tile:focus-visible {
+  border-color: color-mix(in srgb, var(--track) 55%, var(--line));
+  box-shadow: 0 10px 24px rgba(0,0,0,.30);
+}
+.tile:active { transform: scale(.985); }
+.tile__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.tile__icon { width: 30px; height: 30px; flex: none; color: var(--track); }
+.tile__icon svg { width: 100%; height: 100%; display: block; }
+.tile__badge {
+  flex: none; font-size: .52rem; font-weight: 800; letter-spacing: .12em;
+  text-transform: uppercase; padding: 4px 7px; border-radius: 999px;
+  color: var(--text-2); background: rgba(255,255,255,.06);
+  border: 1px solid var(--line);
+}
+.tile__badge--live {
+  color: #8FE3D3;
+  background: color-mix(in srgb, var(--pass) 18%, transparent);
+  border-color: color-mix(in srgb, var(--pass) 46%, transparent);
+}
+.tile__body { margin-top: auto; display: block; }
+.tile__name {
+  display: block; font-size: .9rem; font-weight: 750; line-height: 1.22;
+  color: var(--text); margin-bottom: 3px; padding-right: 30px;
+}
+.tile__meta { display: block; font-size: .68rem; color: var(--text-3); }
+.tile__chev {
+  position: absolute; right: 12px; bottom: 12px;
+  width: 26px; height: 26px; border-radius: 50%;
+  display: grid; place-items: center;
+  color: var(--track);
+  background: color-mix(in srgb, var(--track) 15%, transparent);
+  border: 1px solid color-mix(in srgb, var(--track) 46%, transparent);
+}
+.tile__chev svg { width: 14px; height: 14px; }
+
+/* ── Prof panel ──────────────────────────────────────────────────────── */
+.profcard {
+  position: relative; overflow: hidden;
+  display: flex; flex-direction: column;
+  border-radius: var(--radius);
+  border: 1px solid color-mix(in srgb, var(--accent) 34%, var(--line));
+  background:
+    radial-gradient(120% 90% at 88% 6%, color-mix(in srgb, var(--accent) 26%, transparent) 0%, transparent 58%),
+    linear-gradient(168deg, #0E2647 0%, #061528 100%);
+  box-shadow: var(--shadow);
+}
+.profcard__photo {
+  display: block; width: 100%; height: 208px;
+  object-fit: cover; object-position: 50% 0%;
+  margin-bottom: -8px;
+  -webkit-mask-image: linear-gradient(180deg, #000 48%, transparent 100%);
+          mask-image: linear-gradient(180deg, #000 48%, transparent 100%);
+}
+.profcard__body {
+  position: relative; padding: 16px 15px 15px;
+  background: linear-gradient(180deg,
+    rgba(8,24,45,0) 0%,
+    rgba(8,24,45,.94) 22px,
+    rgba(7,22,42,.99) 100%);
+}
+.profcard__label {
+  font-size: .52rem; font-weight: 800; letter-spacing: .2em;
+  text-transform: uppercase; color: var(--gold-lift); margin-bottom: 6px;
+}
+.profcard__body h2 { font-size: 1.02rem; color: #fff; margin: 0 0 6px; line-height: 1.25; }
+.profcard__body p { font-size: .77rem; color: #B7C9DB; margin: 0 0 12px; line-height: 1.5; }
+.profcard__talk {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; min-height: var(--tap); margin-top: 8px; padding: 0 14px;
+  border-radius: 11px; border: 1px solid var(--line);
+  background: rgba(255,255,255,.05); color: var(--text);
+  font: inherit; font-size: .84rem; font-weight: 650; cursor: pointer;
+}
+.profcard__talk svg { width: 16px; height: 16px; }
+.profcard__note { font-size: .63rem; color: var(--text-3); margin: 9px 0 0; line-height: 1.45; }
+
+/* ── Dashboard footer ────────────────────────────────────────────────── */
+.dash__footer {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px;
+  margin: 26px 2px 4px; padding-top: 16px;
+  border-top: 1px solid var(--line-soft);
+  font-size: .58rem; font-weight: 700; letter-spacing: .16em;
+  text-transform: uppercase; color: var(--text-3);
+}
+.dash__footer em {
+  margin-left: auto; font-style: normal; letter-spacing: .22em;
+  color: color-mix(in srgb, var(--gold-lift) 80%, var(--text-3));
 }
 
 /* ── Progress ring ───────────────────────────────────────────────────── */
@@ -271,6 +408,13 @@ html[data-theme="day"] .hero { background: linear-gradient(155deg, var(--navy) 0
 .ring__pct small { font-size: .56rem; letter-spacing: .18em; text-transform: uppercase; color: #9FB6CC; }
 .ring__meta { color: #C6D6E5; font-size: .84rem; }
 .ring__meta strong { display: block; color: #fff; font-size: .95rem; margin-bottom: 3px; }
+/* The ring was drawn for a dark card. On the day theme the card is white, so
+   white text and a white track vanish — these overrides keep it legible. */
+html[data-theme="day"] .ring__track { stroke: rgba(12,28,57,.14); }
+html[data-theme="day"] .ring__pct { color: var(--text); }
+html[data-theme="day"] .ring__pct small { color: var(--text-3); }
+html[data-theme="day"] .ring__meta { color: var(--text-2); }
+html[data-theme="day"] .ring__meta strong { color: var(--text); }
 
 /* ── Cards ───────────────────────────────────────────────────────────── */
 .card {
@@ -574,11 +718,13 @@ html[data-theme="day"] .hero { background: linear-gradient(155deg, var(--navy) 0
 .prof__head { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
 .prof__avatar {
   width: 46px; height: 46px; flex: none; border-radius: 50%;
-  display: grid; place-items: center; color: #fff;
+  display: grid; place-items: center; overflow: hidden;
   background: linear-gradient(145deg, #B36B51, #835552);
   box-shadow: 0 0 0 4px color-mix(in srgb, #B36B51 18%, transparent);
 }
-.prof__avatar svg { width: 24px; height: 24px; }
+.prof__avatar img {
+  width: 100%; height: 100%; object-fit: cover; object-position: 50% 8%;
+}
 .prof__id { flex: 1; min-width: 0; }
 .prof__id strong { display: block; font-size: 1rem; }
 .prof__id small { color: var(--text-3); font-size: .74rem; }
@@ -819,10 +965,23 @@ html[data-theme="day"] .hero { background: linear-gradient(155deg, var(--navy) 0
 @media (min-width: 720px) {
   :root { --appbar-h: 64px; }
   .view { padding: 26px 24px 40px; }
-  .hero { padding: 30px 28px; }
-  .hero__title { font-size: 1.9rem; }
+  .hero { min-height: 320px; }
+  .hero__inner { padding: 30px 30px 28px; }
+  .hero__title { font-size: 2.15rem; }
+  .hero__sub { font-size: .9rem; }
+  .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .tile { min-height: 164px; }
   .ring__dial { width: 124px; height: 124px; }
   .tabbar { max-width: 940px; left: 50%; transform: translateX(-50%); border-left: 1px solid var(--line-soft); border-right: 1px solid var(--line-soft); }
+}
+
+/* The dashboard earns a wider canvas than a reading view. Reading stays at
+   940px, because long lines are the enemy of a lesson. */
+@media (min-width: 900px) {
+  .view--wide { max-width: 1180px; }
+  .dash { grid-template-columns: minmax(0, 1fr) 318px; gap: 22px; align-items: start; }
+  .dash__aside { position: sticky; top: 18px; }
+  .profcard__photo { height: 210px; }
 }
 
 /* ==========================================================================
