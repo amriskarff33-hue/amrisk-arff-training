@@ -427,15 +427,10 @@ function viewProgrammeCourse(id) {
         <strong>${authored}</strong> lesson${authored === 1 ? '' : 's'} authored across
         <strong>${chaptersStarted}</strong> of ${pc.chapters.length} chapters.
         ${(() => {
-          const started = pc.chapters
-            .map((ch) => ({ ch, secs: typeof programmeLessonsFor === 'function' ? programmeLessonsFor(pc.id, ch.n) : [] }))
-            .filter((x) => x.secs.length > 0);
-          const first = started[0];
-          if (!first) return 'Next: Chapter 1 — Airport Familiarisation, section 1.';
-          if (started.length < pc.chapters.length) {
-            return `Next: continue the remaining sections of Chapter ${first.ch.n} — ${esc(first.ch.title)} (manual pp. ${esc(first.ch.pages)}), then the chapters that follow.`;
-          }
-          return `All ${pc.chapters.length} chapters have at least one drafted lesson. Next: fill the remaining sections, then SME review.`;
+          const nextCh = pc.chapters.find((ch) =>
+            typeof programmeLessonsFor === 'function' && programmeLessonsFor(pc.id, ch.n).length === 0);
+          if (nextCh) return `Next: begin Chapter ${nextCh.n} — ${esc(nextCh.title)} (manual pp. ${esc(nextCh.pages)}).`;
+          return `All ${pc.chapters.length} chapters have drafted lessons. Next: complete any remaining sections, then SME review.`;
         })()}
       </p>
       <button class="btn" data-go="programme:${pc.programme}">Back to ${esc(prog ? prog.name : 'programme')}</button>

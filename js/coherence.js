@@ -361,7 +361,7 @@ const PROGRAMME_COURSES = {
       'Identify dangerous goods, interpret markings, select protective clothing and manage victims and cargo compartments.'
     ],
     chapters: [
-      { n: 1,  title: 'Airport Familiarisation', pages: '11–21', icao: ['Att A §18.2(a)', '§9.2.1'], sacaa: ['CAR 139.02.7', 'SA-CATS 139'], status: 'progress', note: 'Sections 1–4 authored (airports, traffic patterns, numbering, lighting) — draft, SME pending.' },
+      { n: 1,  title: 'Airport Familiarisation', pages: '11–21', icao: ['Att A §18.2(a)', '§9.2.1'], sacaa: ['CAR 139.02.7', 'SA-CATS 139'], status: 'progress', note: 'All 11 sections drafted (§§1.1–1.11) — await SME sign-off.' },
       { n: 2,  title: 'Types of Aircraft', pages: '22–29', icao: ['Att A §18.2(b)'], sacaa: ['CAR 139.02.7', 'SA-CATS 139'], status: 'scaffold' },
       { n: 3,  title: 'Aircraft Construction and Structural Materials', pages: '30–39', icao: ['Att A §18.2(b)', 'Att A §18.2(i)'], sacaa: ['CAR 139.02.7', 'SA-CATS 139'], status: 'scaffold' },
       { n: 4,  title: 'Aircraft Engines', pages: '40–45', icao: ['Att A §18.2(b)', 'Att A §18.2(h)'], sacaa: ['CAR 139.02.7', 'SA-CATS 139'], status: 'scaffold' },
