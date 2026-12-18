@@ -307,9 +307,9 @@ function viewProgramme(id) {
     <p class="detail__summary">${esc(p.blurb)}</p>
     <div class="card card--tight">
       <p style="color:var(--text-2);font-size:.84rem;margin:0">
-        These courses are approved on the ATO operations specification. Each one is authored and
-        SME-reviewed before it is published here, so a course appears with its lessons only when
-        that review is done. Nothing is shown as complete before it is.
+        These courses are listed on the ATO operations specification. Draft lessons may be
+        published while the manual is being built; publication does not mean that their content
+        has been SME-reviewed or approved for operational use.
       </p>
     </div>
     ${list}`;
@@ -337,7 +337,7 @@ function viewProgrammeCourse(id) {
     <span class="detail__code" style="--track:${prog ? prog.colour : 'var(--tr-ops)'}">${esc(pc.code)} · ${esc(prog ? prog.name : 'Programme')} · In build</span>
     <h1>${esc(pc.title)}</h1>
     <div class="lesson__meta">
-      <span class="pill">Approved ${esc(pc.approved)}</span>
+      <span class="pill">OpSpec record ${esc(pc.approved)}</span>
       <span class="pill">${pc.chapters.length} chapters</span>
       <span class="pill">${esc(pc.duration.split('—')[0].trim())}</span>
       ${authored ? `<span class="pill pill--pass">${authored} lesson${authored === 1 ? '' : 's'} authored</span>` : ''}
@@ -430,7 +430,7 @@ function viewProgrammeCourse(id) {
           const nextCh = pc.chapters.find((ch) =>
             typeof programmeLessonsFor === 'function' && programmeLessonsFor(pc.id, ch.n).length === 0);
           if (nextCh) return `Next: begin Chapter ${nextCh.n} — ${esc(nextCh.title)} (manual pp. ${esc(nextCh.pages)}).`;
-          return `All ${pc.chapters.length} chapters have drafted lessons. Next: complete any remaining sections, then SME review.`;
+          return `All ${pc.chapters.length} chapters have draft lessons. Source gaps, rights and safety-critical content still require review and SME sign-off.`;
         })()}
       </p>
       <button class="btn" data-go="programme:${pc.programme}">Back to ${esc(prog ? prog.name : 'programme')}</button>
