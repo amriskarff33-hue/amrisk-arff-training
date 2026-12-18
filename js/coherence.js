@@ -368,11 +368,11 @@ const PROGRAMME_COURSES = {
       { n: 5,  title: 'Forcible Entry Tools', pages: '46–56', icao: ['Att A §18.2(e)', 'Att A §18.2(i)'], sacaa: ['CAR 139.02.7', 'SA-CATS 139'], status: 'progress', note: 'All 10 lessons drafted — draft, SME pending. §5.10 contradictory sentence flagged, not corrected.' },
       { n: 6,  title: 'Aircraft System Standardized Coding', pages: '57–72', icao: ['Att A §18.2(b)', 'Att A §18.2(c)'], sacaa: ['CAR 139.02.7', 'SA-CATS 139'], status: 'progress', note: 'All 14 lessons drafted (pp. 57–72) — draft, SME pending. LOX, ejection-seat and jettison procedures quoted verbatim, not operational authority.' },
       { n: 7,  title: 'Fueling Operations', pages: '73–76', icao: ['Att A §18.2(f)', 'Att A §18.2(j)'], sacaa: ['CAR 139.02.7', 'SA-CATS 139'], status: 'progress', note: 'All 5 lessons drafted (pp. 72–76) — draft, SME pending. §7.4 spill units (m² vs ft²) inconsistent in manual — flagged, not corrected.' },
-      { n: 8,  title: 'Extinguishing Agents', pages: '77–99', icao: ['Att A §18.2(f)', '§9.2.8–§9.2.25'], sacaa: ['CAR 139.02.7', 'SA-CATS 139'], status: 'progress', note: 'All 16 lessons drafted (pp. 77–99) — draft, SME pending. ICAO category/agent tables cited only, never reproduced; manual-original sections quoted.' },
-      { n: 9,  title: 'Types of Aircraft Accidents', pages: '88–108', icao: ['Att A §18.2(g)', 'Att A §18.2(h)'], sacaa: ['CAR 139.02.7', 'SA-CATS 139'], status: 'scaffold' },
-      { n: 10, title: 'Aircraft Fire Fighting and Rescue Operations', pages: '109–123', icao: ['Att A §18.2(h)', 'Att A §18.2(k)', '§9.2.27–§9.2.30'], sacaa: ['CAR 139.02.7', 'SA-CATS 139'], status: 'scaffold' },
-      { n: 11, title: 'Post Incident Operations', pages: '124–126', icao: ['Att A §18.1', '§9.3'], sacaa: ['CAR 139.02.7', 'SA-CATS 139'], status: 'scaffold' },
-      { n: 12, title: 'Dangerous Goods, PPE, Victim Management and Cargo Compartments', pages: '127–148', icao: ['Att A §18.2(j)', 'Att A §18.2(l)', '§9.2.46'], sacaa: ['CAR 139.02.7', 'SA-CATS 139', 'CAR Part 92'], status: 'scaffold' }
+      { n: 8,  title: 'Extinguishing Agents', pages: '77–99', icao: ['Att A §18.2(f)', '§9.2.8–§9.2.25'], sacaa: ['CAR 139.02.7', 'SA-CATS 139'], status: 'progress', note: 'Sixteen draft lessons; SME review pending. Questionable agent and fire-class claims withheld, and ICAO material referenced by title only.' },
+      { n: 9,  title: 'Types of Aircraft Incidents', pages: '100–120', icao: ['Att A §18.2(g)', 'Att A §18.2(h)'], sacaa: ['CAR 139.02.7', 'SA-CATS 139'], status: 'scaffold' },
+      { n: 10, title: 'Aircraft Fire Fighting and Rescue Operations', pages: '121–135', icao: ['Att A §18.2(h)', 'Att A §18.2(k)', '§9.2.27–§9.2.30'], sacaa: ['CAR 139.02.7', 'SA-CATS 139'], status: 'scaffold' },
+      { n: 11, title: 'Post Incident Operations', pages: '136–138', icao: ['Att A §18.1', '§9.3'], sacaa: ['CAR 139.02.7', 'SA-CATS 139'], status: 'scaffold' },
+      { n: 12, title: 'Dangerous Goods and Hazards Associated with Aircraft', pages: '139–148', icao: ['Att A §18.2(j)', 'Att A §18.2(l)', '§9.2.46'], sacaa: ['CAR 139.02.7', 'SA-CATS 139', 'CAR Part 92'], status: 'scaffold' }
     ]
   }
 };
