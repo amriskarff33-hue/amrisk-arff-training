@@ -300,6 +300,9 @@ function standardsSection() {
 
   h += '<div class="std-callout"><b>Where the rules actually sit.</b> CAR Part 139 creates the duty and delegates the numbers to SA-CATS 139, which reproduces the ICAO standards. So the category and quantity figures taught in ART-02 and ART-03 are not merely international practice here &mdash; they are the locally binding figures, because South Africa adopts them. Verify the current consolidated CATS 139 with SACAA before relying on the technical standard; the copy in the library is a 2015 amendment proposal.</div>';
 
+  h += '<div class="std-callout"><b>How a course is built and approved.</b> SA-CATS 141.01.2 defines the syllabus (the topics) and the curriculum (the lessons, outcomes, materials, assessments and evaluation methods). SA-CATS 141.01.21 sets out what an approved curriculum must contain. ICAO Annex 14 Vol I, Attachment A &sect;18.2 names the twelve training areas every RFF curriculum must include, initial and recurrent. The coherence register traces every course to both.</div>';
+  h += '<p style="margin:0 0 20px"><button class="btn" data-go="compliance">Open the compliance &amp; coherence register</button></p>';
+
   h += '<h3 class="std-h3">Sources held</h3><ul class="std-srclist">';
   SA_SOURCES.forEach(s => {
     h += '<li><b>' + s.label + '</b> &mdash; ' + s.status +

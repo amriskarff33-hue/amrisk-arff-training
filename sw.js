@@ -17,7 +17,7 @@
    Bump CACHE_VERSION to ship new content. The old cache is dropped on activate.
    ========================================================================= */
 
-const CACHE_VERSION = 'amrisk-arff-v56';
+const CACHE_VERSION = 'amrisk-arff-v57';
 
 const SHELL = [
   './',
@@ -32,6 +32,9 @@ const SHELL = [
   'js/photos.js',
   'js/videos.js',
   'js/standards.js',
+  'js/coherence.js',
+  'js/programme-lessons.js',
+  'js/sync.js',
   'js/app.js',
   'assets/logo.svg',
   'assets/logo.png',
@@ -75,6 +78,15 @@ const SHELL = [
   'media/art10-recovery-saa-bogged-012.jpg',
   'media/art10-recovery-saa-bogged-018.jpg',
   'media/art13-dg-dg-class-1-1-001.jpg',
+  'media/aaff-fig03-traffic-pattern.jpg',
+  'media/aaff-fig04-runway-numbering.jpg',
+  'media/aaff-fig05-runway-lighting.png',
+  'media/aaff-fig06-holding-position.jpg',
+  'media/aaff-fig07-ils-holding.jpg',
+  'media/aaff-fig08-information-signs.jpg',
+  'media/aaff-fig09-airport-signs.jpg',
+  'media/aaff-fig10-critical-access-area.jpg',
+  'media/aaff-fig11-grid-map.jpg',
   'media/art13-dg-dg-class-7-radio-active-iii-001.jpg',
   'media/art15-engine-engine-danger-001.jpg',
   'media/art16-training-live-fire-night-033.jpg',

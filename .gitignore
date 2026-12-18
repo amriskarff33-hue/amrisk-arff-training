@@ -4,6 +4,9 @@
 *.tmp
 *.bak
 
+# server record storage (never commit learner records)
+server/data/
+
 # node / tooling
 node_modules/
 

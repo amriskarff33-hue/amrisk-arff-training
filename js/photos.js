@@ -199,7 +199,48 @@ const PHOTOS = {
     credit: 'Photograph: AM RISK AND TRAINING library' },
   'art13-dg-dg-class-7-radio-active-iii-001': { src: 'media/art13-dg-dg-class-7-radio-active-iii-001.jpg', alt: 'Class 7 Radioactive III placard, yellow and white diamond with trefoil',
     caption: 'Radioactive III. Time, distance and shielding start at recognition, and recognition starts at this trefoil.',
-    credit: 'Photograph: AM RISK AND TRAINING library' }
+    credit: 'Photograph: AM RISK AND TRAINING library' },
+
+  /* ── Advanced Aircraft Firefighting course-manual figures ───────────
+     Scanned from AM RISK's own controlled course manual (AARFF Issue 1 –
+     2021) by the operator, for the operator's own training platform. */
+
+  'aaff-fig03-traffic-pattern': { src: 'media/aaff-fig03-traffic-pattern.jpg',
+    alt: 'Diagram of a standard airport traffic pattern circuit flown around a runway',
+    caption: 'The standard left-hand circuit. Learn the legs by name — crosswind, downwind, base, final — because a position call only tells you where an aircraft is if you know the pattern it is flying. Course manual, Figure 3 (p. 14).',
+    credit: 'AM RISK AND TRAINING — Advanced Aircraft Rescue and Fire Fighting Course Manual (AARFF Issue 1 – 2021), Figure 3. Operator-owned course material.' },
+  'aaff-fig04-runway-numbering': { src: 'media/aaff-fig04-runway-numbering.jpg',
+    alt: 'Photograph of a runway marked with large painted numbers and letters',
+    caption: 'A runway marked with its numbers. The same strip is 34 from one end and 16 from the other; parallel runways add L, C and R. Read the number you were given against the marking you can see before you commit the vehicle. Course manual, Figure 4 (p. 15).',
+    credit: 'AM RISK AND TRAINING — Advanced Aircraft Rescue and Fire Fighting Course Manual (AARFF Issue 1 – 2021), Figure 4. Operator-owned course material.' },
+  'aaff-fig05-runway-lighting': { src: 'media/aaff-fig05-runway-lighting.png',
+    alt: 'Chart of coloured airfield lights identifying runway, taxiway and approach areas',
+    caption: 'The light colours on your aerodrome. Blue outlines taxiways, white the runway edges, green the approach end, red obstructions and the departure end. Colour is position information at night — learn it as words before you need it as headlights. Course manual, Figure 5 (p. 16).',
+    credit: 'AM RISK AND TRAINING — Advanced Aircraft Rescue and Fire Fighting Course Manual (AARFF Issue 1 – 2021), Figure 5. Operator-owned course material.' },
+  'aaff-fig06-holding-position': { src: 'media/aaff-fig06-holding-position.jpg',
+    alt: 'Photograph of a taxiway holding position marking of solid and dashed yellow lines',
+    caption: 'The runway holding position marking. From the solid-line side you stop until cleared to cross; from the dashed side the marking does not apply. Which side you are on decides whether you roll — check it every time. Course manual, Figure 6 (p. 17).',
+    credit: 'AM RISK AND TRAINING — Advanced Aircraft Rescue and Fire Fighting Course Manual (AARFF Issue 1 – 2021), Figure 6. Operator-owned course material.' },
+  'aaff-fig07-ils-holding': { src: 'media/aaff-fig07-ils-holding.jpg',
+    alt: 'Photograph of an ILS critical area holding position marking on a taxiway',
+    caption: 'The ILS critical area hold. No vehicle goes near an operating ILS system — this marking is a physical boundary, not a suggestion, and the tower will tell you when it applies. Course manual, Figure 7 (p. 18).',
+    credit: 'AM RISK AND TRAINING — Advanced Aircraft Rescue and Fire Fighting Course Manual (AARFF Issue 1 – 2021), Figure 7. Operator-owned course material.' },
+  'aaff-fig08-information-signs': { src: 'media/aaff-fig08-information-signs.jpg',
+    alt: 'Photograph of airport information signs and surface markings',
+    caption: 'Signs and markings together. A sign repeats what the paint already says — read the surface first, the sign second, and only then move. Course manual, Figure 8 (p. 19).',
+    credit: 'AM RISK AND TRAINING — Advanced Aircraft Rescue and Fire Fighting Course Manual (AARFF Issue 1 – 2021), Figure 8. Operator-owned course material.' },
+  'aaff-fig09-airport-signs': { src: 'media/aaff-fig09-airport-signs.jpg',
+    alt: 'Chart of airport signs and their meanings',
+    caption: 'The sign chart. Red panels are mandatory instruction — a hold; yellow panels with black text direct and locate. Reading colour first is faster than reading text first, and you will be doing both at speed. Course manual, Figure 9 (p. 19).',
+    credit: 'AM RISK AND TRAINING — Advanced Aircraft Rescue and Fire Fighting Course Manual (AARFF Issue 1 – 2021), Figure 9. Operator-owned course material.' },
+  'aaff-fig10-critical-access-area': { src: 'media/aaff-fig10-critical-access-area.jpg',
+    alt: 'Diagram of a runway with the critical rescue and firefighting access area highlighted, overrun and undershoot areas in red',
+    caption: 'Where accidents actually happen: inside the critical rescue and firefighting access area, with the overrun and undershoot areas in red. This is why response capability is measured to any point on the movement area — the crashes come to you. Course manual, Figure 10 (p. 20).',
+    credit: 'AM RISK AND TRAINING — Advanced Aircraft Rescue and Fire Fighting Course Manual (AARFF Issue 1 – 2021), Figure 10. Operator-owned course material.' },
+  'aaff-fig11-grid-map': { src: 'media/aaff-fig11-grid-map.jpg',
+    alt: 'Example grid map of an airport and surrounding area with 5 and 10 kilometre radius circles from the control tower',
+    caption: 'The grid map: the airport plus the surrounding area out to 5 and 10 kilometres from the tower, gridded so an emergency location is a square reference, not a description. Mutual aid must read the same grid you do. Course manual, Figure 11 (p. 22).',
+    credit: 'AM RISK AND TRAINING — Advanced Aircraft Rescue and Fire Fighting Course Manual (AARFF Issue 1 – 2021), Figure 11. Operator-owned course material.' }
 
 };
 

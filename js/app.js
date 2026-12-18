@@ -88,6 +88,7 @@ function viewHome() {
   const o = overallProgress(CURRICULUM);
   const name = getLearner();
   const ready = contentReadiness();
+  const sy = (typeof syncStatus === 'function') ? syncStatus() : null;
 
   // Continue where they left off: first started-but-unfinished course.
   const resume = CURRICULUM.find((c) => {
@@ -124,6 +125,7 @@ function viewHome() {
                      : `Set your name in Progress and your record follows you.`}
               <br>${o.doneModules} of ${o.totalModules} lessons · ${o.passedCourses} of ${o.courseTotal} courses passed
               <br>${fmtMinutes(o.minutesDone)} of ${fmtMinutes(o.minutesTotal)} studied
+              ${sy ? `<br><span class="sync-mini sync-mini--${sy.key}" data-sync-mini>${esc(sy.label)}</span>` : ''}
             </div>
           </div>
           <div class="procard__continue">
@@ -151,6 +153,7 @@ function viewHome() {
             had SME sign-off.
           </p>
           <button class="btn btn--block" data-tab-go="learn">Browse every programme</button>
+          <button class="btn btn--block" data-go="compliance" style="margin-top:8px">Coherence &amp; compliance register</button>
         </div>
       </aside>
     </div>
@@ -268,7 +271,24 @@ function viewProgramme(id) {
       ${catalogueBody()}`;
   }
 
-  const list = (p.courses || []).map((c) => `
+  const list = (p.courses || []).map((c) => {
+    const pc = c.id && programmeCourseById(c.id);
+    if (pc) {
+      return `
+      <button class="course programme" data-go="programme-course:${pc.id}" style="--track:${p.colour}">
+        <div class="course__top">
+          <span class="course__code">${esc(pc.code)} · Approved ${esc(c.approved)}</span>
+          <span class="course__name">${esc(c.title)}</span>
+        </div>
+        <div class="course__meta">
+          <span class="pill pill--draft">In build</span>
+          <span class="pill">Coherence matrix ready</span>
+          <span class="pill">${pc.chapters.length} chapters</span>
+        </div>
+        <p class="course__intro">Open the course outline, the alignment matrix and what you will learn.</p>
+      </button>`;
+    }
+    return `
     <div class="course course--static" style="--track:${p.colour}">
       <div class="course__top">
         <span class="course__code">Approved ${esc(c.approved)}</span>
@@ -278,7 +298,8 @@ function viewProgramme(id) {
         <span class="pill pill--draft">In build</span>
         <span class="pill">SACAA-approved course</span>
       </div>
-    </div>`).join('');
+    </div>`;
+  }).join('');
 
   return `
     <span class="detail__code" style="--track:${p.colour}">Programme · In build</span>
@@ -292,6 +313,304 @@ function viewProgramme(id) {
       </p>
     </div>
     ${list}`;
+}
+
+function viewProgrammeCourse(id) {
+  const pc = programmeCourseById(id);
+  if (!pc) return notFound('That programme course does not exist.');
+  const prog = programmeById(pc.programme);
+  const chapterPill = (s) => s === 'progress'
+    ? '<span class="pill pill--draft">In build · SME pending</span>'
+    : s === 'next'
+      ? '<span class="pill pill--draft">Next to author</span>'
+      : s === 'reviewed'
+        ? '<span class="pill pill--pass">SME reviewed</span>'
+        : '<span class="pill pill--draft">Scaffold · SME pending</span>';
+  const authored = typeof programmeLessonCount === 'function' ? programmeLessonCount(pc.id) : 0;
+  const chaptersStarted = pc.chapters.filter((ch) =>
+    typeof programmeLessonsFor === 'function' && programmeLessonsFor(pc.id, ch.n).length > 0).length;
+  const authoredChapters = pc.chapters
+    .map((ch) => ({ ch, secs: typeof programmeLessonsFor === 'function' ? programmeLessonsFor(pc.id, ch.n) : [] }))
+    .filter((x) => x.secs.length);
+
+  return `
+    <span class="detail__code" style="--track:${prog ? prog.colour : 'var(--tr-ops)'}">${esc(pc.code)} · ${esc(prog ? prog.name : 'Programme')} · In build</span>
+    <h1>${esc(pc.title)}</h1>
+    <div class="lesson__meta">
+      <span class="pill">Approved ${esc(pc.approved)}</span>
+      <span class="pill">${pc.chapters.length} chapters</span>
+      <span class="pill">${esc(pc.duration.split('—')[0].trim())}</span>
+      ${authored ? `<span class="pill pill--pass">${authored} lesson${authored === 1 ? '' : 's'} authored</span>` : ''}
+      <span class="pill pill--draft">In build</span>
+    </div>
+    <p class="detail__summary">${esc(pc.aim)}</p>
+
+    <div class="glance">
+      <div class="glance__main">
+        <h2>What you will learn</h2>
+        <ul class="outcomes">
+          ${pc.outcomes.map((o) => `<li>${esc(o)}</li>`).join('')}
+        </ul>
+      </div>
+      <div class="glance__side">
+        <h3>Course facts</h3>
+        <dl class="glance__list">
+          <div><dt>Who it is for</dt><dd>${esc(pc.whoFor)}</dd></div>
+          <div><dt>Prerequisites</dt><dd>${esc(pc.prerequisites)}</dd></div>
+          <div><dt>Duration</dt><dd>${esc(pc.duration)}</dd></div>
+          <div><dt>Assessment</dt><dd>${esc(pc.assessment)}</dd></div>
+          <div><dt>Controlled source</dt><dd>${esc(pc.source)}</dd></div>
+          <div><dt>TPM record</dt><dd>${esc(pc.tpm)}</dd></div>
+        </dl>
+      </div>
+    </div>
+
+    <div class="section-title"><h2>Coherence matrix</h2>
+      <small>Chapter → outcome → SACAA → ICAO → assessment</small></div>
+    <div class="card card--tight">
+      <p class="coherence__note">
+        Each chapter of the controlled manual is traced to the ICAO training area it delivers and
+        the South African obligation behind it. Authored lessons are marked draft until an SME
+        signs them off; nothing here is approved procedure yet.
+      </p>
+    </div>
+    <div class="matrix-wrap">
+      <table class="matrix">
+        <thead>
+          <tr><th>#</th><th>Chapter</th><th>Pages</th><th>SACAA basis</th><th>ICAO basis</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          ${pc.chapters.map((ch) => `
+            <tr>
+              <td class="matrix__n">${ch.n}</td>
+              <td class="matrix__title">${esc(ch.title)}${ch.note ? `<br><small>${esc(ch.note)}</small>` : ''}</td>
+              <td>${esc(ch.pages)}</td>
+              <td>${refPills(ch.sacaa)}</td>
+              <td>${refPills(ch.icao)}</td>
+              <td>${chapterPill(ch.status)}</td>
+            </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>
+
+    ${authoredChapters.length ? `
+      <div class="section-title"><h2>Authored lessons</h2>
+        <small>${authored} drafted · SME sign-off pending</small></div>
+      <div class="prog-lessons">
+        ${authoredChapters.map(({ ch, secs }) => `
+          <div class="prog-chapter">
+            <div class="prog-chapter__head">
+              <span class="prog-chapter__num">${ch.n}</span>
+              <div class="prog-chapter__title">
+                <strong>${esc(ch.title)}</strong>
+                <small>Manual pp. ${esc(ch.pages)}</small>
+              </div>
+              <span class="pill pill--draft">Draft · SME pending</span>
+            </div>
+            ${secs.map((l, i) => {
+              const done = isModuleDone(l.id);
+              return `<button class="module${done ? ' is-done' : ''}" data-go="programme-lesson:${pc.id}:${l.id}">
+                <span class="module__num">${done ? '✓' : i + 1}</span>
+                <span class="module__body">
+                  <span class="module__title">${esc(l.title)}</span>
+                  <span class="module__sub">${l.minutes} min · ${esc(l.source || 'Draft lesson')}</span>
+                </span>
+                <span class="module__go">›</span>
+              </button>`;
+            }).join('')}
+          </div>`).join('')}
+      </div>` : ''}
+
+    <div class="card" style="margin-top:18px">
+      <h3 style="font-size:.95rem;margin-bottom:6px">Build status</h3>
+      <p style="color:var(--text-2);font-size:.82rem;margin:0 0 10px">
+        <strong>${authored}</strong> lesson${authored === 1 ? '' : 's'} authored across
+        <strong>${chaptersStarted}</strong> of ${pc.chapters.length} chapters.
+        ${(() => {
+          const started = pc.chapters
+            .map((ch) => ({ ch, secs: typeof programmeLessonsFor === 'function' ? programmeLessonsFor(pc.id, ch.n) : [] }))
+            .filter((x) => x.secs.length > 0);
+          const first = started[0];
+          if (!first) return 'Next: Chapter 1 — Airport Familiarisation, section 1.';
+          if (started.length < pc.chapters.length) {
+            return `Next: continue the remaining sections of Chapter ${first.ch.n} — ${esc(first.ch.title)} (manual pp. ${esc(first.ch.pages)}), then the chapters that follow.`;
+          }
+          return `All ${pc.chapters.length} chapters have at least one drafted lesson. Next: fill the remaining sections, then SME review.`;
+        })()}
+      </p>
+      <button class="btn" data-go="programme:${pc.programme}">Back to ${esc(prog ? prog.name : 'programme')}</button>
+    </div>`;
+}
+
+function viewProgrammeLesson(courseId, lessonId) {
+  const pc = programmeCourseById(courseId);
+  if (!pc) return notFound('That programme course does not exist.');
+  const lesson = typeof programmeLessonById === 'function' ? programmeLessonById(courseId, lessonId) : null;
+  if (!lesson) return notFound('That lesson does not exist.');
+
+  const seq = programmeLessonSequence(courseId);
+  const idx = seq.findIndex((l) => l.id === lesson.id);
+  const prev = seq[idx - 1];
+  const next = seq[idx + 1];
+  const done = isModuleDone(lesson.id);
+  const chapter = pc.chapters.find((ch) => ch.n === lesson.chapter);
+
+  const draft = `
+    <div class="draft">
+      <svg class="draft__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+        <path d="M12 4.5l8.5 15h-17z" stroke-linejoin="round"/><path d="M12 10v4.2" stroke-linecap="round"/><path d="M12 17.1v.05" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <strong>Draft — pending SME sign-off</strong>
+        <p>This lesson has been authored against the controlled course manual, but it has not yet
+        been checked by a qualified subject-matter expert. Treat it as study material, never as
+        approved procedure. Check every number and action against your controlled documents and
+        service SOP.</p>
+      </div>
+    </div>`;
+
+  const body = `<div class="prose">${renderVideos(renderPhotos(renderDiagrams(lesson.body || '')))}</div>`;
+  const points = lesson.points?.length
+    ? `<div class="section-title"><h2>Key points</h2></div>
+       <div class="card"><ul class="outcomes">${lesson.points.map((p) => `<li>${esc(p)}</li>`).join('')}</ul></div>`
+    : '';
+  const refs = lesson.refs?.length
+    ? `<div class="section-title"><h2>References</h2><small>Check these</small></div>
+       <div class="card"><ul class="refs">${lesson.refs.map((r) => `<li>${esc(r)}</li>`).join('')}</ul></div>`
+    : '';
+
+  return `
+    <span class="detail__code" style="--track:${programmeById(pc.programme)?.colour || 'var(--tr-ops)'}">
+      ${esc(pc.code)} · Chapter ${lesson.chapter}${chapter ? ` — ${esc(chapter.title)}` : ''}${chapter ? ` · pp. ${esc(chapter.pages)}` : ''}
+    </span>
+    <h1>${esc(lesson.title)}</h1>
+    ${lesson.brief ? `<p class="detail__summary">${esc(lesson.brief)}</p>` : ''}
+    <div class="lesson__meta">
+      <span class="pill">${lesson.minutes} min</span>
+      ${lesson.sme ? '<span class="pill pill--pass">SME reviewed</span>' : '<span class="pill pill--draft">Draft · SME pending</span>'}
+      ${done ? '<span class="pill pill--pass">Completed</span>' : ''}
+    </div>
+    ${draft}
+    ${body}
+    ${points}
+    ${refs}
+
+    <div class="btn-row">
+      ${done
+        ? `<button class="btn btn--ghost" data-uncomplete="${esc(lesson.id)}">Mark not complete</button>`
+        : `<button class="btn btn--primary btn--block" data-complete="${esc(lesson.id)}">Mark lesson complete</button>`}
+    </div>
+
+    <div class="btn-row">
+      ${prev
+        ? `<button class="btn btn--ghost" data-go="programme-lesson:${pc.id}:${prev.id}">‹ ${esc(prev.title)}</button>`
+        : `<button class="btn btn--ghost" data-go="programme-course:${pc.id}">‹ Course outline</button>`}
+      ${next
+        ? `<button class="btn btn--ghost" data-go="programme-lesson:${pc.id}:${next.id}">${esc(next.title)} ›</button>`
+        : `<button class="btn" data-go="programme-course:${pc.id}">Back to course</button>`}
+    </div>`;
+}
+
+function viewCompliance() {
+  const s = complianceSummary();
+  const groups = {};
+  for (const r of CURRICULUM_REQUIREMENTS) (groups[r.group] = groups[r.group] || []).push(r);
+
+  return `
+    <span class="detail__code" style="--track:var(--tr-core)">Compliance & coherence register</span>
+    <h1>Built to the standard, and honest about the gap</h1>
+    <p class="detail__summary">The legal chain behind every course: what SACAA requires of an
+    approved curriculum, the ICAO training areas every RFF curriculum must cover, and the
+    trace from each course to both.</p>
+
+    <div class="statgrid">
+      <div class="stat"><b>${s.courses}</b><span>courses with a coherence record</span></div>
+      <div class="stat"><b>${s.reviewed}/${s.courses}</b><span>courses signed off by an SME</span></div>
+      <div class="stat"><b>${s.areasCovered}/${s.areasTotal}</b><span>ICAO Att A §18.2 training areas mapped</span></div>
+      <div class="stat"><b>${s.withSacaa}/${s.courses}</b><span>courses traced to a SACAA instrument</span></div>
+    </div>
+
+    <div class="section-title"><h2>What SACAA requires of a curriculum</h2>
+      <small>SA-CATS 141.01.21 — curriculum approval</small></div>
+    <div class="card card--tight">
+      <p class="coherence__note">
+        SA-CATS 141.01.2 defines the syllabus as the list of topics in the reference material, and
+        the curriculum as the lessons, learning objectives, materials, assessments and evaluation
+        methods. SA-CATS 141.01.21 then sets out what an approved curriculum must contain. Each
+        item below shows where this platform records it — or that it stays in the controlled TPM.
+        <br><br><em>Status note:</em> the SA-CATS 141 copy held is a 3 March 2020 proposal for
+        substitution. Confirm the in-force version with SACAA before relying on a clause.
+      </p>
+    </div>
+    ${Object.entries(groups).map(([g, rows]) => `
+      <div class="card" style="margin-top:12px">
+        <h3 style="font-size:.92rem;margin-bottom:10px">${esc(g)}</h3>
+        <div class="matrix-wrap">
+          <table class="matrix">
+            <thead><tr><th>Reference</th><th>Required item</th><th>Where it lives</th></tr></thead>
+            <tbody>
+              ${rows.map((r) => `
+                <tr>
+                  <td class="matrix__title">${esc(r.ref)}</td>
+                  <td>${esc(r.item)}</td>
+                  <td>${r.gap ? '<span class="pill pill--draft">Controlled TPM</span>' : '<span class="pill pill--pass">Recorded here</span>'} ${esc(r.app)}</td>
+                </tr>`).join('')}
+            </tbody>
+          </table>
+        </div>
+      </div>`).join('')}
+
+    <div class="section-title"><h2>ICAO RFF training areas</h2>
+      <small>Annex 14 Vol I, Attachment A §18.2 — initial and recurrent</small></div>
+    <div class="matrix-wrap">
+      <table class="matrix">
+        <thead><tr><th>Ref</th><th>Training area</th><th>Courses delivering it</th><th>Status</th></tr></thead>
+        <tbody>
+          ${ICAO_RFF_AREAS.map((a) => {
+            const titles = a.courses.map((id) => (findCourse(id) || {}).code || id);
+            return `<tr>
+              <td class="matrix__title">${esc(a.ref)}</td>
+              <td>${esc(a.title)}</td>
+              <td>${titles.map((t) => `<span class="ref">${esc(t)}</span>`).join('') || '<span class="ref ref--gap">No course mapped</span>'}</td>
+              <td>${a.courses.length ? '<span class="pill pill--draft">Mapped · SME pending</span>' : '<span class="pill pill--danger">Gap</span>'}</td>
+            </tr>`;
+          }).join('')}
+        </tbody>
+      </table>
+    </div>
+    ${s.gaps.length ? `<div class="card card--tight" style="margin-top:12px"><p class="coherence__note">Unmapped areas: ${s.gaps.map(esc).join(', ')}</p></div>` : ''}
+
+    <div class="section-title"><h2>Course coherence register</h2>
+      <small>The 25-course ARFF Foundations catalogue</small></div>
+    <div class="matrix-wrap">
+      <table class="matrix">
+        <thead><tr><th>Code</th><th>Course</th><th>SACAA basis</th><th>ICAO basis</th><th>Assessment</th><th>Status</th></tr></thead>
+        <tbody>
+          ${CURRICULUM.map((c) => {
+            const coh = COHERENCE[c.id] || {};
+            return `<tr>
+              <td class="matrix__title">${esc(c.code)}</td>
+              <td>${esc(c.title)}</td>
+              <td>${refPills(coh.sacaa)}</td>
+              <td>${refPills(coh.icao)}</td>
+              <td>${c.assessment.pass}% + practical</td>
+              <td>${coherencePill(coh.status || c.review)}</td>
+            </tr>`;
+          }).join('')}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section-title"><h2>Open items</h2><small>What this register does not claim</small></div>
+    <div class="card">
+      <ul class="outcomes">
+        <li>0 of ${s.courses} courses have SME sign-off. The matrix maps them; it does not approve them.</li>
+        <li>SA-CATS 139 is held as a 2015 Notice of Proposed Amendment — confirm the consolidated in-force standard.</li>
+        <li>SA-CATS 141 is held as a 2020 proposal for substitution — confirm the in-force version.</li>
+        <li>ICAO Doc 9137 Part 1 (Rescue and Fire Fighting Services) is not held locally; it is cited as guidance only.</li>
+        <li>NFPA standards are reference only; editions and applicability must be confirmed by the SME.</li>
+      </ul>
+    </div>`;
 }
 
 function catalogueBody() {
@@ -370,6 +689,85 @@ function courseCard(c) {
     </button>`;
 }
 
+function refPills(list) {
+  if (!list || !list.length) return '<span class="ref ref--gap">Not yet mapped</span>';
+  return list.map((r) => `<span class="ref">${esc(r)}</span>`).join('');
+}
+
+function coherencePill(status) {
+  return status === 'reviewed'
+    ? '<span class="pill pill--pass">SME reviewed</span>'
+    : '<span class="pill pill--draft">Scaffold · SME pending</span>';
+}
+
+function coherenceTable(rows) {
+  return `
+    <div class="matrix-wrap">
+      <table class="matrix">
+        <thead>
+          <tr>
+            <th>#</th><th>Module</th><th>Outcome it must deliver</th>
+            <th>SACAA basis</th><th>ICAO basis</th><th>Assessment</th><th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rows.map((r, i) => `
+            <tr>
+              <td class="matrix__n">${i + 1}</td>
+              <td class="matrix__title">${esc(r.title)}</td>
+              <td>${esc(r.outcome)}</td>
+              <td>${refPills(r.sacaa)}</td>
+              <td>${refPills(r.icao)}</td>
+              <td>${esc(r.assessment)}</td>
+              <td>${coherencePill(r.status)}</td>
+            </tr>`).join('')}
+        </tbody>
+      </table>
+    </div>`;
+}
+
+function courseGlance(c) {
+  const g = courseIntro(c);
+  return `
+    <div class="glance">
+      <div class="glance__main">
+        <h2>Course at a glance</h2>
+        <p>${esc(g.intro)}</p>
+        <dl class="glance__list">
+          <div><dt>Who it is for</dt><dd>${esc(g.whoFor)}</dd></div>
+          <div><dt>Prerequisites</dt><dd>${esc(g.prerequisites)}</dd></div>
+          <div><dt>Delivery</dt><dd>${esc(g.delivery)}</dd></div>
+          <div><dt>Assessment</dt><dd>Final assessment pass mark ${c.assessment.pass}%. Practical evaluation where the course requires it.</dd></div>
+        </dl>
+      </div>
+      <div class="glance__side">
+        <h3>Regulatory basis</h3>
+        <p class="glance__label">SACAA</p>
+        <div class="refs-inline">${refPills(g.sacaa)}</div>
+        <p class="glance__label">ICAO</p>
+        <div class="refs-inline">${refPills(g.icao)}</div>
+        ${g.nfpa.length ? `<p class="glance__label">NFPA · reference only</p><div class="refs-inline">${refPills(g.nfpa)}</div>` : ''}
+      </div>
+    </div>`;
+}
+
+function coherenceSection(c) {
+  const coh = coherenceFor(c);
+  return `
+    <div class="section-title"><h2>Coherence matrix</h2>
+      <small>Outcome → SACAA → ICAO → assessment</small></div>
+    <div class="card card--tight">
+      <p class="coherence__note">
+        Every module is traced to the outcome it must deliver, the South African obligation it
+        sits under, the ICAO training area it serves and the assessment that proves it.
+        ${coh.status === 'reviewed'
+          ? 'An SME has signed this course off.'
+          : 'This course is still a <strong>scaffold</strong>: the structure is aligned, the lesson body and module-level detail still need SME sign-off. Nothing here is approved procedure.'}
+      </p>
+    </div>
+    ${coherenceTable(coh.rows)}`;
+}
+
 function viewCourse(id) {
   const c = findCourse(id);
   if (!c) return notFound('That course does not exist.');
@@ -392,6 +790,8 @@ function viewCourse(id) {
       ${c.review !== 'reviewed' ? '<span class="pill pill--draft">Awaiting SME review</span>' : ''}
     </div>
     <p class="detail__summary">${esc(c.summary)}</p>
+
+    ${courseGlance(c)}
 
     <div class="card">
       <div style="display:flex;align-items:center;gap:14px;margin-bottom:12px">
@@ -416,6 +816,8 @@ function viewCourse(id) {
     <div class="card"><ul class="outcomes">
       ${c.outcomes.map((o) => `<li>${esc(o)}</li>`).join('')}
     </ul></div>
+
+    ${coherenceSection(c)}
 
     <div class="section-title"><h2>Lessons</h2>
       <small>${lessons.length - stubs} written · ${stubs} awaiting SME</small></div>
@@ -549,11 +951,71 @@ function viewQuiz(id) {
     <div id="quizHost" data-course="${esc(c.id)}" data-pass="${c.assessment.pass}"></div>`;
 }
 
+function syncCardHtml() {
+  if (typeof syncStatus !== 'function') return '';
+  const s = syncStatus();
+  const busy = s.phase === 'syncing';
+  return `
+    <div class="sync-state sync-state--${s.key}" role="status" aria-live="polite">
+      <span class="sync-dot" aria-hidden="true"></span>
+      <div>
+        <strong>${esc(s.label)}</strong>
+        <p>${esc(s.detail)}</p>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn btn--primary" data-sync-now ${(!s.configured || !s.online || busy) ? 'disabled' : ''}>
+        ${busy ? 'Syncing…' : 'Sync now'}
+      </button>
+    </div>
+    <details class="sync-settings" ${!s.configured ? 'open' : ''}>
+      <summary>Server settings</summary>
+      <label class="sync-label" for="syncEndpoint">Server address</label>
+      <input class="search" id="syncEndpoint" type="url" inputmode="url" autocomplete="off"
+             value="${esc(s.endpoint)}" placeholder="https://training.example.org" style="margin-bottom:12px">
+      <label class="sync-label" for="syncToken">Sync token (if your server requires one)</label>
+      <input class="search" id="syncToken" type="password" autocomplete="off"
+             value="${esc(s.token)}" placeholder="Bearer token" style="margin-bottom:12px">
+      <div class="btn-row">
+        <button class="btn btn--primary" data-sync-save>Save &amp; sync</button>
+        ${s.configured ? '<button class="btn" data-sync-clear>Disconnect</button>' : ''}
+      </div>
+      <p class="sync-hint">
+        When a server address is saved, your learner record uploads automatically whenever
+        this device is online. Without one, nothing leaves this device. The token is stored
+        on this device only.
+      </p>
+    </details>`;
+}
+
+function refreshSyncUI() {
+  const card = document.getElementById('syncCard');
+  if (card && typeof syncCardHtml === 'function') {
+    const active = document.activeElement;
+    const typing = active && card.contains(active) &&
+      (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA');
+    if (!typing) card.innerHTML = syncCardHtml();
+  }
+  const mini = document.querySelector('[data-sync-mini]');
+  if (mini && typeof syncStatus === 'function') {
+    const s = syncStatus();
+    mini.textContent = s.label;
+    mini.className = `sync-mini sync-mini--${s.key}`;
+  }
+}
+
+/** Re-render the current route even when the hash has not changed. */
+function refreshView() {
+  currentRoute = null;
+  render();
+}
+
 function viewProgress() {
   const o = overallProgress(CURRICULUM);
   const name = getLearner() || '';
   const ready = contentReadiness();
   const pending = PENDING_REVIEW;
+  const sy = typeof syncStatus === 'function' ? syncStatus() : null;
 
   const trackBars = Object.entries(TRACKS).map(([key, t]) => {
     const list = CURRICULUM.filter((c) => c.track === key);
@@ -580,7 +1042,9 @@ function viewProgress() {
       <input class="search" id="learnerName" value="${esc(name)}" maxlength="80"
              placeholder="Your name" autocomplete="name" style="margin-bottom:0">
       <p style="font-size:.78rem;color:var(--text-3);margin:10px 0 0">
-        Stored on this device only. No account, no server, no internet.
+        Stored on this device.${sy && sy.configured
+          ? ' Your record syncs to your training server automatically when online.'
+          : ' No account or server is required — export your record, or connect a training server below.'}
       </p>
     </div>
 
@@ -612,6 +1076,9 @@ function viewProgress() {
           </div>
         </button>`;
       }).join('')}` : ''}
+
+    <div class="section-title"><h2>Server sync</h2><small>Online backup &amp; server record</small></div>
+    <div class="card" id="syncCard">${syncCardHtml()}</div>
 
     <div class="section-title"><h2>Your record</h2><small>Portable</small></div>
     <div class="card">
@@ -970,7 +1437,7 @@ function mountQuiz(host, course) {
   function finish() {
     const pct = Math.round((correct / qs.length) * 100);
     const passed = pct >= pass;
-    const rec = recordQuizAttempt(course.id, pct);
+    const rec = recordQuizAttempt(course.id, pct, { correct, total: qs.length, pass: passed });
 
     host.innerHTML = `
       <div class="score">
@@ -1044,6 +1511,9 @@ function render() {
     sub.textContent = p ? p.name : 'Programme';
     if (p && p.curriculum) wireLearnFilters();
   }
+  else if (tab === 'compliance') { view.innerHTML = viewCompliance(); sub.textContent = 'Compliance & coherence'; }
+  else if (tab === 'programme-course') { view.innerHTML = viewProgrammeCourse(parts[1]); sub.textContent = 'Programme course'; }
+  else if (tab === 'programme-lesson') { view.innerHTML = viewProgrammeLesson(parts[1], parts[2]); sub.textContent = 'Programme lesson'; }
   else if (tab === 'course')     { view.innerHTML = viewCourse(parts[1]); sub.textContent = 'Course'; }
   else if (tab === 'lesson')     { view.innerHTML = viewLesson(parts[1], parts[2]); sub.textContent = 'Lesson'; }
   else if (tab === 'quiz') {
@@ -1054,7 +1524,8 @@ function render() {
   }
   else { view.innerHTML = notFound('Page not found.'); sub.textContent = 'Not found'; }
 
-  syncTabs(TABS.includes(tab) ? tab : (tab === 'programme' ? 'learn' : 'home'));
+  const tabMap = { programme: 'learn', 'programme-course': 'learn', 'programme-lesson': 'learn', compliance: 'standards' };
+  syncTabs(TABS.includes(tab) ? tab : (tabMap[tab] || 'home'));
   // Only the dashboard uses the wider canvas; lessons keep the reading measure.
   view.classList.toggle('view--wide', tab === 'home');
   view.scrollTop = 0;
@@ -1145,20 +1616,61 @@ view.addEventListener('click', async (e) => {
   if (complete) {
     completeModule(complete.dataset.complete);
     say('Lesson complete.', 'ok');
-    render();
+    refreshView();
     setTimeout(() => say(null), 1600);
     return;
   }
 
   const uncomplete = e.target.closest('[data-uncomplete]');
-  if (uncomplete) { uncompleteModule(uncomplete.dataset.uncomplete); render(); return; }
+  if (uncomplete) { uncompleteModule(uncomplete.dataset.uncomplete); refreshView(); return; }
 
   const reset = e.target.closest('[data-reset-course]');
   if (reset) {
     const c = findCourse(reset.dataset.resetCourse);
     if (c && confirm(`Reset all lesson progress for “${c.title}”?\n\nYour assessment best score is kept.`)) {
       resetCourse(c.id, c.modules.map((m) => m.id));
-      render();
+      refreshView();
+    }
+    return;
+  }
+
+  const syncNow = e.target.closest('[data-sync-now]');
+  if (syncNow) {
+    const res = await performSync({ manual: true });
+    if (res.ok) {
+      say(res.changed ? 'Synced — updates from the training server were applied.' : 'Record synced with the training server.', 'ok');
+    } else if (res.reason === 'offline') {
+      say('No connection. Changes are saved on this device and will sync when online.');
+    } else if (res.reason === 'unconfigured') {
+      say('Add a training server address first.');
+    } else {
+      say(`Sync failed: ${res.error || 'could not reach the server.'}`, 'fail');
+    }
+    refreshSyncUI();
+    setTimeout(() => say(null), 3500);
+    return;
+  }
+
+  if (e.target.closest('[data-sync-save]')) {
+    const endpoint = document.getElementById('syncEndpoint')?.value || '';
+    const token = document.getElementById('syncToken')?.value || '';
+    const res = saveSyncConfig(endpoint, token);
+    if (!res.ok) {
+      say(res.error, 'fail');
+    } else {
+      say(endpoint.trim() ? 'Server settings saved — syncing when online.' : 'Server cleared. Record kept on this device.', 'ok');
+      refreshSyncUI();
+      setTimeout(() => say(null), 2500);
+    }
+    return;
+  }
+
+  if (e.target.closest('[data-sync-clear]')) {
+    if (confirm('Disconnect this device from the training server?\n\nYour local record stays on this device.')) {
+      clearSyncConfig();
+      refreshSyncUI();
+      say('Server disconnected. Record kept on this device.', 'ok');
+      setTimeout(() => say(null), 2500);
     }
     return;
   }
@@ -1173,7 +1685,7 @@ view.addEventListener('click', async (e) => {
   if (e.target.closest('[data-clear-all]')) {
     if (confirm('Delete your entire training record from this device?\n\nThis cannot be undone. Export first if you want to keep it.')) {
       clearAll();
-      render();
+      refreshView();
     }
     return;
   }
@@ -1217,7 +1729,7 @@ view.addEventListener('change', (e) => {
       try {
         importRecord(String(reader.result));
         say('Record imported and merged.', 'ok');
-        render();
+        refreshView();
       } catch (err) {
         say(err.message || 'Could not import that file.', 'fail');
       }
@@ -1232,6 +1744,8 @@ window.addEventListener('online', updateProfStatus);
 window.addEventListener('offline', updateProfStatus);
 
 window.addEventListener('hashchange', render);
+
+window.addEventListener('amrisk:sync', refreshSyncUI);
 
 /* Re-render when progress changes anywhere, so the header/ring stay true. */
 subscribe(() => {

@@ -36,7 +36,7 @@ const PROGRAMMES = [
     colour: 'var(--tr-ops)',
     status: 'build',
     courses: [
-      { title: 'Advanced Aircraft Firefighting', approved: '31/10/2021' },
+      { id: 'advanced-aircraft-firefighting', title: 'Advanced Aircraft Firefighting', approved: '31/10/2021' },
       { title: 'Basic Fire Fighting Training for ARFFS', approved: '31/10/2021' },
       { title: 'Breathing Apparatus', approved: '31/10/2021' },
       { title: 'Aircraft Engine and Wheel Fires', approved: '31/10/2021' },
