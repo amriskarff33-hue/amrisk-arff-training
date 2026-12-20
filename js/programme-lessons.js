@@ -16,11 +16,17 @@
    standards material are withheld pending SME review. ICAO, NFPA and IATA
    documents are cited by title only; no tables, figures, classifications or
    definitions are reproduced.
+
+   Breathing Apparatus (BA) — course manual:
+     "Breathing Apparatus Training" (Issue 1, 38 pages, 18 modules).
+   All 18 BA lessons are SME-pending drafts. Numeric thresholds, formulas,
+   test steps, entry-control rules, line-signal codes and search tactics are
+   withheld pending SME review; manual figures are cited, not shipped.
    ========================================================================= */
 
 'use strict';
 
-const PROGRAMME_LESSONS = { 'advanced-aircraft-firefighting': {} };
+const PROGRAMME_LESSONS = { 'advanced-aircraft-firefighting': {}, 'breathing-apparatus': {} };
 
 (function () {
   const manual = 'Advanced Aircraft Rescue and Fire Fighting Course Manual (AARFF Issue 1 – 2021), Chapter 1';

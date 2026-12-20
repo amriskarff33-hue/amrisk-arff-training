@@ -17,7 +17,7 @@
    Bump CACHE_VERSION to ship new content. The old cache is dropped on activate.
    ========================================================================= */
 
-const CACHE_VERSION = 'amrisk-arff-v67';
+const CACHE_VERSION = 'amrisk-arff-v68';
 
 const SHELL = [
   './',
@@ -34,6 +34,7 @@ const SHELL = [
   'js/standards.js',
   'js/coherence.js',
   'js/programme-lessons.js',
+  'js/ba-lessons.js',
   'js/aaff-ch1-extra.js',
   'js/aaff-ch2-extra.js',
   'js/aaff-ch3-extra.js',

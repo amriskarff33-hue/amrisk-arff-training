@@ -374,6 +374,52 @@ const PROGRAMME_COURSES = {
       { n: 11, title: 'Post Incident Operations', pages: '136–138', icao: ['Att A §18.1', '§9.3'], sacaa: ['CAR 139.02.7', 'SA-CATS 139'], status: 'progress', note: 'Five draft lessons cover the introduction and §§11.1–11.3; SME and current investigating authority review pending.' },
       { n: 12, title: 'Dangerous Goods and Hazards Associated with Aircraft', pages: '139–148', icao: ['Att A §18.2(j)', 'Att A §18.2(l)', '§9.2.46'], sacaa: ['CAR 139.02.7', 'SA-CATS 139', 'CAR Part 92'], status: 'progress', note: 'Eight draft lessons cover the introduction and §§12.1–12.9; SME, medical and dangerous-goods review pending. Third-party classifications and labels not reproduced.' }
     ]
+  },
+  'breathing-apparatus': {
+    id: 'breathing-apparatus',
+    code: 'BA',
+    title: 'Breathing Apparatus',
+    programme: 'firefighting-core',
+    approved: '31/10/2021',
+    status: 'build',
+    tpm: 'OpSpec lists Breathing Apparatus with an entry dated 31/10/2021 (per ATO record, not in the course manual); controlled TPM record to be confirmed. Content is not SME/ATO-approved.',
+    source: 'Breathing Apparatus Training manual (Issue 1, 38 pages, 18 modules)',
+    duration: '3 days · 24 hours — source states 8 hours practical but its programme table totals 6 hours of practical periods; confirm in the controlled TPM',
+    assessment: 'Source states a 30-minute final examination (9 objective questions, 16 points, 80% pass); not an ATO training-approval statement. Practical training/evaluation appears in the programme; criteria confirm in the controlled TPM.',
+    prerequisites: 'The source lists earlier firefighter qualifications, physical fitness, service experience and a refresher cadence; these are not adopted here. Confirm ATO entry requirements in the controlled TPM.',
+    aim: 'Provide refresher knowledge and supervised practical experience in the testing, operation, maintenance and safe use of breathing apparatus at aircraft and structural incidents.',
+    whoFor: 'Learners meeting ATO/controlled TPM entry requirements, working under senior firefighters and fire officers at aircraft and structural incidents.',
+    outcomes: [
+      'Explain respiration and atmospheric concepts as background, without relying on unverified figures.',
+      'Describe the purpose and broad circuit types of breathing apparatus.',
+      'Identify the main components of open-circuit compressed-air sets and the role of gauges and warnings.',
+      'Explain pressure reduction, demand valves and face-mask types at a conceptual level.',
+      'Describe the purpose of guides, personal lines and identification tallies.',
+      'Explain the role of entry control boards and BA main control records.',
+      'Describe working duration, full duration and safety margin as concepts; the manual’s calculation procedure is withheld as a draft adaptation pending SME/manufacturer verification.',
+      'Outline officer, wearer and entry-control roles under current controlled procedures.',
+      'Recognise atmospheres requiring breathing apparatus and the need for approved checks, cleaning, distress and search procedures.'
+    ],
+    chapters: [
+      { n: 1,  title: 'Introduction, Respiration and Atmospheric Gases', pages: '7',  icao: ['Att A §18.2(c)', 'Att A §18.2(l)'], sacaa: ['CAR 139.02.7', 'SA-CATS 139'], status: 'progress', note: 'Draft; breathing-rate and gas-composition figures withheld pending SME review.' },
+      { n: 2,  title: 'Purpose of Breathing Apparatus and Circuit Types', pages: '8',  icao: ['Att A §18.2(c)', 'Att A §18.2(l)'], sacaa: ['CAR 139.02.7', 'SA-CATS 139'], status: 'progress', note: 'Draft; lung-volume figures withheld; circuit descriptions are conceptual only.' },
+      { n: 3,  title: 'Open-Circuit Compressed-Air Apparatus: Cylinders and Gauges', pages: '9',  icao: ['Att A §18.2(c)', 'Att A §18.2(l)'], sacaa: ['CAR 139.02.7', 'SA-CATS 139'], status: 'progress', note: 'Draft; cylinder, warning-pressure and remaining-time figures withheld.' },
+      { n: 4,  title: 'Reducing Valves, Demand Valves and Face Masks', pages: '10', icao: ['Att A §18.2(c)', 'Att A §18.2(l)'], sacaa: ['CAR 139.02.7', 'SA-CATS 139'], status: 'progress', note: 'Draft; first-stage pressure figure withheld; component awareness only.' },
+      { n: 5,  title: 'Guides, Personal Lines and BA Identification Tallies', pages: '11', icao: ['Att A §18.2(g)', 'Att A §18.2(k)'], sacaa: ['CAR 139.02.7', 'SA-CATS 139'], status: 'progress', note: 'Draft; tally dimensions and attachment details withheld.' },
+      { n: 6,  title: 'Main Guideline Tallies', pages: '12', icao: ['Att A §18.2(g)', 'Att A §18.2(k)'], sacaa: ['CAR 139.02.7', 'SA-CATS 139'], status: 'progress', note: 'Draft; tally size and fixing details withheld.' },
+      { n: 7,  title: 'Branch Guideline Tallies and Entry Control Boards', pages: '13–14', icao: ['Att A §18.2(g)', 'Att A §18.2(k)'], sacaa: ['CAR 139.02.7', 'SA-CATS 139'], status: 'progress', note: 'Draft; tally coding, board dimensions and capacity figures withheld.' },
+      { n: 8,  title: 'BA Main Control Board and Cylinder Care', pages: '15', icao: ['Att A §18.2(i)', 'Att A §18.2(k)'], sacaa: ['CAR 139.02.7', 'SA-CATS 139'], status: 'progress', note: 'Draft; pressure-test intervals and maintenance specifics withheld.' },
+      { n: 9,  title: 'Working Duration Concepts', pages: '16', icao: ['Att A §18.2(c)', 'Att A §18.2(k)'], sacaa: ['CAR 139.02.7', 'SA-CATS 139'], status: 'progress', note: 'Draft; formula, consumption rate, worked examples and tables withheld.' },
+      { n: 10, title: 'Duties of Officers in Charge and BA Wearers', pages: '17–18', icao: ['Att A §18.2(k)'], sacaa: ['CAR 139.02.7', 'SA-CATS 139'], status: 'progress', note: 'Draft; minimum starting-pressure figure withheld; roles only.' },
+      { n: 11, title: 'Entry Control Points and Stage I Control', pages: '19', icao: ['Att A §18.2(k)'], sacaa: ['CAR 139.02.7', 'SA-CATS 139'], status: 'progress', note: 'Draft; Stage I numeric criteria withheld.' },
+      { n: 12, title: 'Stage I Entry Control Officer Duties', pages: '20', icao: ['Att A §18.2(k)'], sacaa: ['CAR 139.02.7', 'SA-CATS 139'], status: 'progress', note: 'Draft; whistle-time calculation and emergency thresholds withheld.' },
+      { n: 13, title: 'Stage II Entry Control Officer Duties', pages: '21', icao: ['Att A §18.2(k)'], sacaa: ['CAR 139.02.7', 'SA-CATS 139'], status: 'progress', note: 'Draft; Stage II thresholds, rank and staffing figures withheld.' },
+      { n: 14, title: 'BA Main Control Procedure', pages: '22', icao: ['Att A §18.2(k)'], sacaa: ['CAR 139.02.7', 'SA-CATS 139'], status: 'progress', note: 'Draft; rank, tabard and procedural specifics withheld.' },
+      { n: 15, title: 'Atmospheres Requiring BA and Apparatus Checks', pages: '23', icao: ['Att A §18.2(c)', 'Att A §18.2(l)', '§9.2.46'], sacaa: ['CAR 139.02.7', 'SA-CATS 139'], status: 'progress', note: 'Draft; oxygen threshold and pressure-test figures withheld.' },
+      { n: 16, title: 'Cleaning, Disinfecting and Operational Hazards', pages: '24–25', icao: ['Att A §18.2(c)', 'Att A §18.2(l)'], sacaa: ['CAR 139.02.7', 'SA-CATS 139'], status: 'progress', note: 'Draft; cleaning steps and relief-time figures withheld.' },
+      { n: 17, title: 'Entrapped Procedures and Line Signals', pages: '26', icao: ['Att A §18.2(g)', 'Att A §18.2(k)'], sacaa: ['CAR 139.02.7', 'SA-CATS 139'], status: 'progress', note: 'Draft; entrapped self-help actions and line-signal code table withheld.' },
+      { n: 18, title: 'Search and Rescue Awareness', pages: '27–37', icao: ['Att A §18.2(g)', 'Att A §18.2(h)'], sacaa: ['CAR 139.02.7', 'SA-CATS 139'], status: 'progress', note: 'Draft; step-by-step search tactics and figures withheld; illustrations cited, not shipped.' }
+    ]
   }
 };
 
