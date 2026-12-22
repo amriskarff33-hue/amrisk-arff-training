@@ -17,7 +17,7 @@
    Bump CACHE_VERSION to ship new content. The old cache is dropped on activate.
    ========================================================================= */
 
-const CACHE_VERSION = 'amrisk-arff-v68';
+const CACHE_VERSION = 'amrisk-arff-v69';
 
 const SHELL = [
   './',
@@ -72,6 +72,8 @@ const SHELL = [
   'media/class-1-hazard-labels.jpg',
   'media/picture.jpg',
   'media/handling-labels.jpg',
+  'media/ba-scba-set.jpg',
+  'media/ba-pass-device.jpg',
   'media/picture-002.jpg',
   'media/wchr-wet-cell-battery.jpg',
   'media/handling-label-danger.jpg',

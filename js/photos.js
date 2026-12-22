@@ -240,7 +240,19 @@ const PHOTOS = {
   'aaff-fig11-grid-map': { src: 'media/aaff-fig11-grid-map.jpg',
     alt: 'Example grid map of an airport and surrounding area with 5 and 10 kilometre radius circles from the control tower',
     caption: 'The grid map: the airport plus the surrounding area out to 5 and 10 kilometres from the tower, gridded so an emergency location is a square reference, not a description. Mutual aid must read the same grid you do. Course manual, Figure 11 (p. 22).',
-    credit: 'AM RISK AND TRAINING — Advanced Aircraft Rescue and Fire Fighting Course Manual (AARFF Issue 1 – 2021), Figure 11. Operator-owned course material.' }
+    credit: 'AM RISK AND TRAINING — Advanced Aircraft Rescue and Fire Fighting Course Manual (AARFF Issue 1 – 2021), Figure 11. Operator-owned course material.' },
+
+  /* Breathing Apparatus (BA) — operator-owned manual figures remain cited
+     in lesson text pending figure extraction/rights confirmation per image.
+     Licensed reference photos below are used as visual aids with attribution. */
+  'ba-scba-set': { src: 'media/ba-scba-set.jpg',
+    alt: 'A self-contained breathing apparatus set with cylinder, harness, regulator and facepiece',
+    caption: 'Open-circuit SCBA set (reference image). Use it to identify the main assemblies — cylinder, harness/backplate, pressure-reduction and demand system, and facepiece — then confirm the exact model, markings and checks on the set issued by the ATO.',
+    credit: 'Photo: Hannah Clover (Clovermoss), Wikimedia Commons, "Self-contained breathing apparatus.jpg", CC BY 4.0 (https://creativecommons.org/licenses/by/4.0). Resized for training use.' },
+  'ba-pass-device': { src: 'media/ba-pass-device.jpg',
+    alt: 'Diagram showing a PASS personal alert safety system device integrated with an SCBA unit',
+    caption: 'PASS concept diagram (reference image). It shows how a distress alarm can be integrated with breathing apparatus. Confirm the actual alarm, warning and distress equipment fitted to the service’s sets and the local procedure before teaching or use.',
+    credit: 'Diagram: Crandall, Lundberg and Samuelson (US patent figure), via Wikimedia Commons, public domain. "PASS device" (Wikimedia Commons file).' }
 
 };
 

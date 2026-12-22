@@ -31,7 +31,8 @@
         'Oxygen is the vital gas for life support; nitrogen is described as largely inert in respiration; carbon dioxide is a respiratory stimulant produced by the body.',
         'Physiological and atmospheric limits must come from current controlled training and health guidance, not from a historical manual.'
       ],
-      detail: 'The manual opens with a short explanation of respiration and the composition of inhaled and exhaled air, including several numerical rates and percentages. This draft keeps only the conceptual background. The numbers are withheld because they are unverified, may not match current guidance, and must not be memorised as operational limits. Confirm all physiological and atmospheric limits with the ATO and current occupational-health documents.'
+      detail: `{{photo:ba-scba-set}}
+        <p>The manual opens with a short explanation of respiration and the composition of inhaled and exhaled air, including several numerical rates and percentages. This draft keeps only the conceptual background. The numbers are withheld because they are unverified, may not match current guidance, and must not be memorised as operational limits. Confirm all physiological and atmospheric limits with the ATO and current occupational-health documents.</p>`
     },
     {
       title: 'Purpose of breathing apparatus and circuit types',
@@ -59,7 +60,8 @@
         'A low-pressure warning device is an alert only; it does not replace the wearer’s responsibility to monitor the gauge and manage the work rate.',
         'Confirm gauge markings, warning devices and minimum starting pressure in the current ATO procedure; no donning or check procedure is taught here.'
       ],
-      detail: 'The manual describes cylinders, gauges, a red warning zone and a low-pressure whistle, including a specific pressure and a stated remaining time. Those figures are withheld because they are safety-critical and unverified. The teaching point is that the gauge must be monitored and the warning treated as an alert, not as a time budget. Use the actual set’s manufacturer data and controlled procedure.'
+      detail: `{{photo:ba-scba-set}}
+        <p>The manual describes cylinders, gauges, a red warning zone and a low-pressure whistle, including a specific pressure and a stated remaining time. Those figures are withheld because they are safety-critical and unverified. The teaching point is that the gauge must be monitored and the warning treated as an alert, not as a time budget. Use the actual set’s manufacturer data and controlled procedure.</p>`
     },
     {
       title: 'Reducing valves, demand valves and face masks',
@@ -73,7 +75,8 @@
         'Negative-pressure and positive-pressure operation are described conceptually; positive pressure is intended to reduce ingress of outside gases.',
         'Confirm the actual valve arrangement, mask type and performance from manufacturer data; this lesson gives no fitting, use or maintenance technique.'
       ],
-      detail: 'The manual describes high-to-low pressure reduction, demand valves, face masks and the difference between negative- and positive-pressure operation. The numeric first-stage pressure figure is withheld. Treat the section as component awareness only; all fitting, testing and operational details belong to the controlled ATO programme and manufacturer instructions.'
+      detail: `{{photo:ba-scba-set}}
+        <p>The manual describes high-to-low pressure reduction, demand valves, face masks and the difference between negative- and positive-pressure operation. The numeric first-stage pressure figure is withheld. Treat the section as component awareness only; all fitting, testing and operational details belong to the controlled ATO programme and manufacturer instructions.</p>`
     },
     {
       title: 'Guides, personal lines and BA identification tallies',
@@ -227,7 +230,8 @@
         'Atmospheric monitoring, pre-use checks and acceptance criteria must come from the current ATO procedure, manufacturer data and service SOP.',
         'No pressure-test or donning procedure is taught in this draft.'
       ],
-      detail: 'The manual combines compulsory-use atmospheres with high- and low-pressure apparatus checks. The numeric oxygen and pressure values are withheld because they are safety-critical and unverified. Keep only the hazard categories; confirm all monitoring, test and acceptance criteria through controlled documents before teaching.'
+      detail: `{{photo:ba-scba-set}}
+        <p>The manual combines compulsory-use atmospheres with high- and low-pressure apparatus checks. The numeric oxygen and pressure values are withheld because they are safety-critical and unverified. Keep only the hazard categories; confirm all monitoring, test and acceptance criteria through controlled documents before teaching.</p>`
     },
     {
       title: 'Cleaning, disinfecting and operational hazards',
@@ -255,7 +259,8 @@
         'Distress, emergency-team and line-communication procedures belong to the current AEP, SOP and practical training.',
         'No signal code or entrapped response technique is taught here.'
       ],
-      detail: 'The manual describes an entrapped-procedure concept and provides a line-signal table. This draft keeps only the awareness that air management and distress signalling matter; the exact actions and the code are withheld because they are unverified and locally controlled. Confirm all distress and line signals through the ATO’s current procedure.'
+      detail: `{{photo:ba-pass-device}}
+        <p>The manual describes an entrapped-procedure concept and provides a line-signal table. This draft keeps only the awareness that air management and distress signalling matter; the exact actions and the code are withheld because they are unverified and locally controlled. Confirm all distress and line signals through the ATO’s current procedure.</p>`
     },
     {
       title: 'Search and rescue awareness',
