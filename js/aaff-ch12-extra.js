@@ -40,7 +40,9 @@ Object.assign(PROGRAMME_LESSONS['advanced-aircraft-firefighting'], {
     ],
     body: `
       <p class="caution"><strong>DRAFT NOT APPROVED FOR OPERATIONAL USE.</strong> SME review and local approval are required. This lesson describes possible hazards, not a response procedure.</p>
-      <h3>Different sources of hazard</h3>
+      
+      {{photo:art13-dg-dg-class-1-1-001}}
+<h3>Different sources of hazard</h3>
       <p>The Chapter 12 introduction <em>(p. 139)</em> considers cargo on passenger and freight aircraft alongside fuel, hydraulic fluid and aircraft construction materials. These are different sources of potential exposure; their identity, quantity, condition and location need incident-specific information. Dangerous goods may also be undeclared, so documentation or aircraft type alone does not establish their absence.</p>
       <p>The source raises concern about damaged composite materials. The material involved and the effects of damage, heat or fire require aircraft-specific and specialist assessment; do not assume that every composite releases the same substance or that a crash necessarily produces a particular exposure.</p>
       <h3>Response is not predetermined</h3>
@@ -72,7 +74,9 @@ Object.assign(PROGRAMME_LESSONS['advanced-aircraft-firefighting'], {
     ],
     body: `
       <p class="caution"><strong>DRAFT NOT APPROVED FOR OPERATIONAL USE.</strong> SME review and local approval are required. This is not regulatory, classification or shipping advice.</p>
-      <h3>Regulatory context</h3>
+      
+      {{photo:picture}}
+<h3>Regulatory context</h3>
       <p>Section 12.1 <em>(pp. 139–140)</em> discusses air transport controls, shipper documents and possible undeclared shipments. Section 12.2 <em>(pp. 140–141)</em> introduces classification and attributes its discussion to international bodies, including the <em>Guide for Aircraft Rescue and Fire Fighting Operations</em>. The manual's statements about particular permitted or prohibited goods, enforcement and document appearance must not be treated as current or complete South African requirements.</p>
       <p>Use the applicable current South African authority requirements and controlled transport references with competent advice. Classification depends on the actual goods and applicable rules. This lesson does not reproduce the manual's third-party classification list, definitions or label designs, and provides no transport permission or restriction.</p>
       <h3>Documents have limits</h3>
@@ -104,7 +108,9 @@ Object.assign(PROGRAMME_LESSONS['advanced-aircraft-firefighting'], {
     ],
     body: `
       <p class="caution"><strong>DRAFT NOT APPROVED FOR OPERATIONAL USE.</strong> SME review and local approval are required. No cargo location, access route or suppression system is assumed.</p>
-      <h3>Cargo equipment and location</h3>
+      
+      {{photo:handling-labels}}
+<h3>Cargo equipment and location</h3>
       <p>Section 12.3 <em>(pp. 141–142)</em> describes containers, pallets and specialised equipment on aircraft. It illustrates a container with an extinguishing-agent connection and another with a suppression capability. These examples do not establish that a particular container or aircraft has such a system, that it works, or which product it contains. Figures 103–104 are cited, not shipped.</p>
       <p>The source discusses cargo placement, restraint and access, including proximity between potential rescue routes and freight. Its specific loading and location statements are not universal rules. Obtain current aircraft, operator and load information and follow the approved incident arrangements.</p>
       <h3>Undeclared or improperly presented goods</h3>
@@ -136,7 +142,9 @@ Object.assign(PROGRAMME_LESSONS['advanced-aircraft-firefighting'], {
     ],
     body: `
       <p class="caution"><strong>DRAFT NOT APPROVED FOR OPERATIONAL USE.</strong> SME review and local approval are required. No identification, sampling or package-handling procedure is provided.</p>
-      <h3>Building an evidence picture</h3>
+      
+      {{photo:class-1-hazard-labels}}
+<h3>Building an evidence picture</h3>
       <p>Sections 12.4–12.5 <em>(pp. 143–144)</em> discuss package information, identification numbers, container types, safety data sheets, shipping papers, the shipper, receiver and carrier, as well as specialist analysis. Records may identify a product, quantity and location, but damage, inaccessible paperwork, undeclared cargo or conflicting evidence can make identification uncertain. The source's claimed document locations are not universal.</p>
       <p>A transport marking can convey conditions or restrictions, but it does not by itself establish the exact contents, incident severity or response. Neither missing marks nor a familiar-looking package establishes that a hazard is absent. Confirm information through authorised sources and competent specialists under the approved SOP.</p>
       <h3>Third-party material</h3>
@@ -168,7 +176,9 @@ Object.assign(PROGRAMME_LESSONS['advanced-aircraft-firefighting'], {
     ],
     body: `
       <p class="caution"><strong>DRAFT NOT APPROVED FOR OPERATIONAL USE.</strong> SME review and local approval are required. This lesson does not select PPE, prescribe isolation or set a rescue rule.</p>
-      <h3>Protection and uncertainty</h3>
+      
+      {{photo:art13-dg-dg-class-7-radio-active-iii-001}}
+<h3>Protection and uncertainty</h3>
       <p>Section 12.6 <em>(pp. 144–145)</em> lists structural, proximity, chemical and liquid-splash clothing, while describing the need to match protection to the incident and available resources. The list does not establish equivalent levels or protection against a particular product. Equipment selection depends on the actual substance, exposure, task and current manufacturer information as evaluated under approved procedures.</p>
       <h3>Operations and risk decisions</h3>
       <p>Section 12.7 <em>(pp. 145–146)</em> discusses scene control, access, evacuation, rescue, exposure and the role of incident command. These are matters for the current approved local SOP and competent specialists, not a universal sequence, boundary or assumption that a particular action is safe. Figure 107 is cited, not shipped.</p>

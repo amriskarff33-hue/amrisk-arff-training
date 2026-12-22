@@ -80,6 +80,7 @@
       pages: 'p. 27',
       sections: '§2.5 and Figures 17–18',
       m: 20,
+      photos: ['aaff-a380'],
       points: [
         'Multi-engine jets range from small business aircraft to large wide-body transports; size, passenger load and rescue needs vary widely.',
         'The manual states that weight, pressurisation and stress requirements may lead to magnesium and titanium use in structural members, skins and high-stress or hot areas.',
@@ -140,6 +141,7 @@
         to trained personnel and incident command.</p>
         <h3>Source discussion</h3>
         <p>${lesson.detail}</p>
+        ${(lesson.photos || []).map((k) => '{{photo:' + k + '}}').join('')}
         <div class="lesson-note"><strong>SME check before teaching.</strong>
         Verify the source and page reference, current aircraft types, terminology and any
         figures against approved documents. Restore detailed tactics or quotations only

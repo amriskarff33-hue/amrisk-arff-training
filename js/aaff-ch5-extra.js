@@ -25,6 +25,7 @@
       pages: 'pp. 46–47',
       sections: 'introduction and §5.1',
       m: 25,
+      photos: ['work-1'],
       points: [
         'The manual groups forcible-entry tools into four broad categories: cutting, prying, pushing/pulling and striking.',
         'It warns that power tools can produce sparks near leaking aviation fuel and that the scene must be rendered safe before they are used.',
@@ -39,6 +40,7 @@
       pages: 'p. 47',
       sections: '§§5.2–5.3',
       m: 15,
+      photos: ['work-2'],
       points: [
         'The manual states that ARFF personnel must be trained and tested to be competent in the use of rescue equipment.',
         'It recommends practical training involving an actual aircraft where possible so personnel learn tool capabilities and limitations.',
@@ -53,6 +55,7 @@
       pages: 'pp. 48–50',
       sections: '§§5.4–5.6 and Figures 30–34',
       m: 20,
+      photos: ['dsc00554'],
       points: [
         'The manual lists conventional hand tools used in structural and aircraft rescue, including axes, saws, crowbars, rescue knives, pliers, screwdrivers, side-cutters, hammers and other hand tools.',
         'It notes that a harness cutting device may be required to free passengers or crew.',
@@ -82,6 +85,7 @@
       pages: 'pp. 51–52',
       sections: '§5.8.1 and Figures 36–39',
       m: 20,
+      photos: ['work-4'],
       points: [
         'The manual describes hydraulic rescue tools as versatile for spreading, lifting, pulling and cutting or tearing access in aircraft extrication.',
         'It describes the Jaws of Life and associated hydraulic power units, cutters and rams as useful equipment for airport fire departments.',
@@ -185,6 +189,7 @@
         this draft.</p>
         <h3>Source discussion</h3>
         <p>${lesson.detail}</p>
+        ${(lesson.photos || []).map((k) => '{{photo:' + k + '}}').join('')}
         <div class="lesson-note"><strong>SME check before teaching.</strong>
         Verify the source and page reference, current terminology, equipment and any
         safety-critical figures or instructions against controlled documents. Restore

@@ -179,6 +179,7 @@
         and incident command.</p>
         <h3>Source discussion</h3>
         <p>${lesson.detail}</p>
+        ${(lesson.photos || []).map((k) => '{{photo:' + k + '}}').join('')}
         <div class="lesson-note"><strong>SME check before teaching.</strong>
         Verify the source and page reference, current terminology, product applicability,
         local procedures and any potentially conflicting or outdated guidance. Restore

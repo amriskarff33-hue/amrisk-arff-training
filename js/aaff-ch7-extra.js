@@ -118,6 +118,7 @@
         AEP, safety data sheets and controlled training for any practical decision.</p>
         <h3>Source discussion</h3>
         <p>${lesson.detail}</p>
+        ${(lesson.photos || []).map((k) => '{{photo:' + k + '}}').join('')}
         <div class="lesson-note"><strong>SME check before teaching.</strong>
         Verify the source and page reference, current terminology, fuel operator
         procedures, safety data sheets and any withheld figures or instructions.

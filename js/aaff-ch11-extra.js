@@ -37,7 +37,9 @@ Object.assign(PROGRAMME_LESSONS['advanced-aircraft-firefighting'], {
     ],
     body: `
       <p class="caution"><strong>DRAFT — NOT APPROVED FOR OPERATIONAL USE.</strong> SME review and local approval are required. This lesson describes considerations, not a scene-control or exclusion-zone procedure.</p>
-      <h3>Overlapping objectives</h3>
+      
+      {{photo:china-airlines-in-hangars-2}}
+<h3>Overlapping objectives</h3>
       <p>The Chapter 11 introduction <em>(p. 136)</em> describes post-incident activity as secondary to rescue and firefighting, noting that some objectives may overlap the overall operation. Protecting life and managing incident hazards remain matters for incident command under the locally approved incident SOP; activities do not necessarily start at a single fixed transition point.</p>
       <h3>Access and coordination</h3>
       <p>Section 11.1 <em>(p. 136)</em> discusses spectators, access roads, control points, identification and the passage of emergency teams, including coordination with local police. The source proposes a fixed control-line distance; it is <strong>not an approved universal exclusion distance</strong>. The relevant area and access arrangements depend on the incident, hazards, response needs and local command arrangements.</p>
@@ -99,7 +101,9 @@ Object.assign(PROGRAMME_LESSONS['advanced-aircraft-firefighting'], {
     ],
     body: `
       <p class="caution"><strong>DRAFT — NOT APPROVED FOR OPERATIONAL USE.</strong> SME review and local approval are required. This lesson does not prescribe evacuation routes, positions, utility isolation or exclusion distances.</p>
-      <h3>Ignition and exposure</h3>
+      
+      {{photo:china-airlines-in-hangars-8}}
+<h3>Ignition and exposure</h3>
       <p>Section 11.3 <em>(p. 137)</em> discusses smoking, onlookers, possible fire or explosion and suspected radioactive or radiation hazards. Ignition and exposure risks depend on the actual scene. Suspected radiation hazards require assessment by appropriate specialists under local incident arrangements; neither smoke nor any location is assumed safe.</p>
       <h3>Public and wreckage</h3>
       <p>The source discusses people in nearby buildings and suggests specific directions, window and utility actions. These are <strong>not universal instructions</strong>: protective decisions depend on the hazards and locally approved incident SOP. The manual also warns against taking wreckage as souvenirs because of potential hazards and investigative value. Unauthorised removal can affect an investigation; the source's characterisation of it as theft is not adopted as a blanket legal conclusion.</p>

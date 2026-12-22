@@ -421,6 +421,8 @@ function viewProgrammeCourse(id) {
           </div>`).join('')}
       </div>` : ''}
 
+    ${typeof courseVideoSection === 'function' ? courseVideoSection(pc.id) : ''}
+
     <div class="card" style="margin-top:18px">
       <h3 style="font-size:.95rem;margin-bottom:6px">Build status</h3>
       <p style="color:var(--text-2);font-size:.82rem;margin:0 0 10px">

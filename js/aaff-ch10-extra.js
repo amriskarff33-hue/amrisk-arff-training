@@ -42,7 +42,9 @@ Object.assign(PROGRAMME_LESSONS['advanced-aircraft-firefighting'], {
     ],
     body: `
       <p class="caution"><strong>DRAFT — NOT APPROVED FOR OPERATIONAL USE.</strong> SME review and local approval are required. This lesson does not set a response time, survival limit, tactical priority or rescue sequence.</p>
-      <h3>Comparisons and urgency</h3>
+      
+      {{photo:art16-training-live-fire-night-033}}
+<h3>Comparisons and urgency</h3>
       <p>Section 10.1 <em>(p. 121)</em> contains only a heading about differences between aircraft and structural fires. Section 10.3 stresses training and decision-making under time pressure. Aircraft configuration, occupants, fuel, fire development and available resources vary, so the heading does not establish a universal contrast or tactic. Section 10.4 <em>(pp. 121–122)</em> emphasises rescue and discusses protecting occupied spaces. Its suggestion that resources turn to firefighting only after rescue sits uneasily with its discussion of fire control enabling rescue. This safety-relevant inconsistency and its statement that firefighting is incidental are not adopted as fixed priorities.</p>
       <h3>Unverified times and missing authority</h3>
       <p class="caution">Section 10.2 <em>(p. 121)</em> asserts response and discharge, fuselage burn-through and evacuation times. The excerpt does not establish current legal authority, test conditions or evidence for those claims. Their figures are withheld pending review; they are <strong>not operational limits, deadlines, survival predictions or approved requirements</strong>. Actual conditions and applicable requirements must be verified independently.</p>
@@ -135,7 +137,10 @@ Object.assign(PROGRAMME_LESSONS['advanced-aircraft-firefighting'], {
     ],
     body: `
       <p class="caution"><strong>DRAFT — NOT APPROVED FOR OPERATIONAL USE.</strong> SME review and local approval are required. No fire attack, agent choice, search pattern or casualty movement sequence is prescribed.</p>
-      <h3>Fire and occupied areas</h3>
+      
+      {{photo:1-436-110-arff-3}}
+      {{video:own-tswalu-drill}}
+<h3>Fire and occupied areas</h3>
       <p>Section 10.7.3 <em>(pp. 125–126)</em> discusses occupied fuselage sections, buildings, external fire and equipment such as monitors, handlines, foam and supporting appliances. Its specific placement, discharge, foam and deferral suggestions are not adopted. In particular, the claims about delaying handline use and leaving fires for later are unresolved and must not be taught as defaults.</p>
       <h3>People in and around the scene</h3>
       <p>Section 10.7.4 <em>(p. 126)</em> discusses search in and around wreckage, nearby buildings and the aircraft’s ground path, including the possibility that people move away from the immediate scene. A casualty location or condition cannot be assumed. The manual proposes a wind- and slope-based destination; this is not a universally safe location. Rescue and medical arrangements depend on actual conditions, qualified assessment and approved procedures.</p>
@@ -197,7 +202,9 @@ Object.assign(PROGRAMME_LESSONS['advanced-aircraft-firefighting'], {
     ],
     body: `
       <p class="caution"><strong>DRAFT — NOT APPROVED FOR OPERATIONAL USE.</strong> SME and legal review and local approval are required. This lesson is not legal advice or a rule on scene access, reporting or moving wreckage.</p>
-      <h3>Reporting and preservation</h3>
+      
+      {{photo:china-airlines-in-hangars-2}}
+<h3>Reporting and preservation</h3>
       <p>Section 10.9 <em>(pp. 127–128)</em> discusses notification to transport, civil aviation and police bodies, guarding wreckage, preserving marks and controlling access. It also asserts particular powers to control or release the scene and describes violations as offences. The excerpt does not provide the specific legislation, jurisdiction, current offices or authority for these assertions. None is adopted as a current legal requirement.</p>
       <p>Rescue and safety needs may affect the scene and subsequent investigation. Reporting, access, evidence preservation, movement of wreckage and release must be resolved through current applicable law, the competent investigation authority and approved local arrangements; the historical text does not settle their relationship.</p>
       <div class="lesson-note"><strong>SME check before use:</strong> Obtain legal and investigation-authority review of jurisdiction, reporting recipients and timing, powers, permitted access, scene preservation, rescue exceptions and release. Replace historical office names only after verification.</div>
@@ -321,7 +328,9 @@ Object.assign(PROGRAMME_LESSONS['advanced-aircraft-firefighting'], {
     ],
     body: `
       <p class="caution"><strong>DRAFT — NOT APPROVED FOR OPERATIONAL USE.</strong> SME review and local approval are required. No diagram or summary in the source authorises a tactical template, rescue order, staffing level or agent choice.</p>
-      <h3>Scenario figures</h3>
+      
+      {{photo:china-airlines-in-hangars-5}}
+<h3>Scenario figures</h3>
       <p>Figure 94 <em>(p. 132)</em> concerns triage. Figures 95–100 <em>(pp. 132–135)</em> illustrate aircraft incidents with different directions, numbers of vehicles and combinations of lines and support. These are source examples only: aircraft configuration, fire, occupants, terrain, wind and resources vary. They do not prove any fixed side, position, exit or agent is safe. All figures are cited, not shipped.</p>
       <h3>Unnumbered summary</h3>
       <p>The page 135 summary uses the headings position, attack, control and rescue. It proposes specific positioning, extinguishing, foam, staffing and entry-order rules. These claims and the illustrated tactical assumptions are <strong>unresolved and not approved instruction</strong>. In particular, no exit or forced-entry sequence or minimum crew composition is adopted; actual choices belong to current approved SOPs and aircraft-specific incident assessment.</p>

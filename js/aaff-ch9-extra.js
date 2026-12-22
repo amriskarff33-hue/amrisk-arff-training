@@ -40,7 +40,9 @@ Object.assign(PROGRAMME_LESSONS['advanced-aircraft-firefighting'], {
     ],
     body: `
       <p class="caution"><strong>DRAFT — NOT APPROVED FOR OPERATIONAL USE.</strong> SME review and local approval are required. This lesson describes assessment factors, not a positioning, approach or entry procedure.</p>
-      <h3>Information for the response</h3>
+      
+      {{photo:art10-recovery-saa-bogged-009}}
+<h3>Information for the response</h3>
       <p>The Chapter 9 introduction <em>(p. 100)</em> lists the aircraft type, fuel on board, number and location of passengers and crew, intended runway, cargo nature and location, nature of the emergency and estimated time of arrival. Information can be incomplete or change; communicate and update it through the approved incident arrangements.</p>
       <h3>Scene and resource picture</h3>
       <p>Sections 9.1–9.3 <em>(pp. 100–101)</em> consider terrain and slope, wind, vapour, fire, wreckage, people, vehicle capability, available personnel, access for other responders, visibility and the possibility of repositioning. These are competing factors, not a fixed vehicle placement or discharge plan. Wreckage may be intact, broken or inverted; its condition and the location of people require assessment rather than inference.</p>
@@ -73,7 +75,9 @@ Object.assign(PROGRAMME_LESSONS['advanced-aircraft-firefighting'], {
     ],
     body: `
       <p class="caution"><strong>DRAFT — NOT APPROVED FOR OPERATIONAL USE.</strong> SME review and local approval are required. Labels in the source are teaching descriptions, not approved classifications or predictions.</p>
-      <h3>Ground, in-flight and impact descriptions</h3>
+      
+      {{photo:china-airlines-crash3-2}}
+<h3>Ground, in-flight and impact descriptions</h3>
       <p>Sections 9.5–9.7 <em>(pp. 103–104)</em> discuss ground and in-flight events and use low- and high-impact crash descriptions. Their simplified accident/incident definitions, suggested damage patterns and statements about likelihood of survival are not a basis for classification or for deciding who may be alive. Use current applicable authority definitions and assess each event on its evidence.</p>
       <p>Fuel, fire, dispersed debris, occupant location and investigation evidence may affect the response in different combinations. Search, rescue and evidence preservation are coordinated under current incident and investigation arrangements; neither a label nor apparent damage determines their outcome.</p>
       <h3>Ground emergencies</h3>
@@ -136,7 +140,9 @@ Object.assign(PROGRAMME_LESSONS['advanced-aircraft-firefighting'], {
     ],
     body: `
       <p class="caution"><strong>DRAFT — NOT APPROVED FOR OPERATIONAL USE.</strong> SME review and local approval are required. Neither absence of fire nor aircraft buoyancy establishes a safe scene or access method.</p>
-      <h3>No visible fire</h3>
+      
+      {{photo:art10-recovery-saa-bogged-018}}
+<h3>No visible fire</h3>
       <p>Section 9.11 <em>(pp. 107–108)</em> considers fuel leakage, ignition sources, protective clothing, control of personnel and preservation of aircraft parts. The manual's battery-disconnection claim is <strong>unresolved and not approved instruction</strong>; electrical configurations and isolation hazards are type- and incident-specific. Its suggestions concerning fuel lines and foam are not procedures in this draft. Figure 83 is cited, not shipped.</p>
       <h3>Water and changing buoyancy</h3>
       <p>Section 9.12 <em>(p. 108)</em> discusses fuel on water, possible ignition and air trapped within wreckage. A change in openings or loading may affect stability or buoyancy. The manual's submerged-entry claim is <strong>unresolved and not approved instruction</strong>; this lesson does not select an entry location or prescribe an opening. Consult the approved water-rescue SOP, specialist rescue resources and aircraft-specific guidance.</p>
@@ -198,7 +204,9 @@ Object.assign(PROGRAMME_LESSONS['advanced-aircraft-firefighting'], {
     ],
     body: `
       <p class="caution"><strong>DRAFT — NOT APPROVED FOR OPERATIONAL USE.</strong> SME review and local approval are required. No temperature, approach direction, cooling method or plug operation can be assumed from this source.</p>
-      <h3>Heat and pressure</h3>
+      
+      {{photo:aaff-hot-wheel}}
+<h3>Heat and pressure</h3>
       <p>Sections 9.16–9.18 <em>(pp. 111–113)</em> discuss brake heat, pressurised tyres, wheel fragmentation, grease, hydraulic fluid and the particular braking environment of jetliners. Some wheel designs have fusible plugs; the manual also acknowledges failures. Deflation or plug operation does not establish that a wheel is safe.</p>
       <h3>Conflicting source values — not operational thresholds</h3>
       <p class="caution">The manual gives <strong>149 °C</strong> in §9.9 <em>(p. 105)</em>, <strong>205 °C</strong> in §9.18 <em>(p. 112)</em>, and <strong>177–205 °C</strong> in Figure 86 <em>(p. 113)</em>. These conflict and are reproduced only to identify the unresolved source discrepancy, <strong>not as limits, defaults or operating instructions</strong>. Do not select, average or apply one. Consult the actual wheel and aircraft manufacturer and the approved SOP.</p>
@@ -230,7 +238,9 @@ Object.assign(PROGRAMME_LESSONS['advanced-aircraft-firefighting'], {
     ],
     body: `
       <p class="caution"><strong>DRAFT — NOT APPROVED FOR OPERATIONAL USE.</strong> SME review and local approval are required. This is not agent-selection, exposure-control or cooling instruction.</p>
-      <h3>Hydraulic systems and hot wheels</h3>
+      
+      {{photo:aaff-wheel-hazard}}
+<h3>Hydraulic systems and hot wheels</h3>
       <p>Section 9.19 <em>(pp. 113–114)</em> discusses different hydraulic fluids, possible fire and irritating decomposition products. Actual fluid identity, exposure and respiratory protection need the applicable safety data and approved SOP. Sections 9.20–9.22 <em>(p. 114)</em> discuss thermal stress from rapid cooling and the differing properties of extinguishing media. The manual's agent choices, water restrictions and application timings are not adopted here.</p>
       <h3>Combustible metals</h3>
       <p>Section 9.23 <em>(pp. 114–115)</em> describes magnesium and titanium as metals that may burn and create difficult fire conditions. The manual's claims that particular agents are suitable for these metals are <strong>unresolved and not approved instruction</strong>; do not infer product compatibility, classification or a substitute. Obtain current manufacturer and specialist guidance for the material, agent and actual incident.</p>
@@ -322,7 +332,9 @@ Object.assign(PROGRAMME_LESSONS['advanced-aircraft-firefighting'], {
     ],
     body: `
       <p class="caution"><strong>DRAFT — NOT APPROVED FOR OPERATIONAL USE.</strong> SME review and local approval are required. No shutdown, cowling opening or extinguishing method is prescribed.</p>
-      <h3>Engine and APU context</h3>
+      
+      {{video:own-pilatus-approach}}
+<h3>Engine and APU context</h3>
       <p>Section 9.27 <em>(pp. 117–118)</em> discusses onboard fire protection, engine and APU fires, hot or burning liquids near cowlings, and tailpipe fire with possible burning liquid on the ground. Onboard systems, controls and APU location vary by aircraft; the figure's example should not be treated as a universal configuration. Figure 88 is cited, not shipped.</p>
       <h3>System claims require verification</h3>
       <p>The manual's claims about engine or APU shutdown and automatic electrical, hydraulic and pneumatic system isolation are <strong>unresolved and not approved instruction</strong>. Arming or operating a system must not be assumed to produce a particular shutdown or isolation outcome. Confirm aircraft-specific information and coordinate with the flight crew and incident command under the approved SOP.</p>
@@ -353,7 +365,9 @@ Object.assign(PROGRAMME_LESSONS['advanced-aircraft-firefighting'], {
     ],
     body: `
       <p class="caution"><strong>DRAFT — NOT APPROVED FOR OPERATIONAL USE.</strong> SME review and local approval are required. Observations alone do not establish a safe entry, ventilation plan or absence of fire.</p>
-      <h3>Reports, indications and concealed spaces</h3>
+      
+      {{photo:china-airlines-in-hangars-8}}
+<h3>Reports, indications and concealed spaces</h3>
       <p>Section 9.28 <em>(pp. 118–119)</em> discusses reports of smoke or burning odours and possible sources including lighting, food preparation areas, lavatories, cockpit, cargo, electrical and avionics equipment. Heat or fire may be concealed behind liners. Discolouration, blistering and thermal indications may help build a picture but cannot by themselves determine fire extent or a safe condition.</p>
       <p>The source describes a particular lavatory alarm arrangement. Detection and crew alerting vary with aircraft configuration; that statement is not a general rule. Follow the applicable type-specific information and incident SOP.</p>
       <h3>Access and changing conditions</h3>
@@ -385,7 +399,9 @@ Object.assign(PROGRAMME_LESSONS['advanced-aircraft-firefighting'], {
     ],
     body: `
       <p class="caution"><strong>DRAFT — NOT APPROVED FOR OPERATIONAL USE.</strong> SME review and local approval are required. This lesson does not classify an emergency or prescribe standby positions or response levels.</p>
-      <h3>Reports and uncertainty</h3>
+      
+      {{photo:china-airlines-in-hangars-5}}
+<h3>Reports and uncertainty</h3>
       <p>Section 9.29 <em>(p. 120)</em> lists hydraulic and other system problems, engine failure or fire, flight-control or landing-gear problems, cabin pressure loss, onboard fire, bird strike, structural failure, fuel concerns and weather-related hazards such as lightning, turbulence, wind shear and icing. A warning may have different causes; do not assume a fault is minor, false, confirmed or resolved without current information.</p>
       <h3>Transition to ground operations</h3>
       <p>The source discusses notification by air traffic control, standby and the possible need for a ground response following landing. The appropriate alert, resource commitment and positions are determined by the current approved local plan and incident command, with updated information from the flight crew and tower.</p>

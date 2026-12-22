@@ -138,7 +138,13 @@ const VIDEO_COURSES = {
   'wildfire-interface':      [],
   'off-airport-response':    ['faa-intro-2'],
   'emergency-medical':       ['faa-intro-8'],
-  'water-supply':            ['faa-intro-6']
+  'water-supply':            ['faa-intro-6'],
+
+  /* Programme courses (outside the 25-course catalogue). */
+  'advanced-aircraft-firefighting': ['faa-intro-1', 'faa-intro-3', 'faa-intro-4', 'faa-intro-5',
+    'faa-intro-7', 'faa-intro-8', 'faa-intro-9', 'faa-tact-1', 'faa-tact-2', 'faa-tact-3',
+    'faa-tact-4', 'own-pilatus-approach', 'own-tswalu-drill', 'own-acsa1003-film'],
+  'breathing-apparatus': ['faa-intro-4', 'own-acsa1003-film']
 };
 
 /* ── Local video ────────────────────────────────────────────────────────────

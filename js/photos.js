@@ -252,7 +252,43 @@ const PHOTOS = {
   'ba-pass-device': { src: 'media/ba-pass-device.jpg',
     alt: 'Diagram showing a PASS personal alert safety system device integrated with an SCBA unit',
     caption: 'PASS concept diagram (reference image). It shows how a distress alarm can be integrated with breathing apparatus. Confirm the actual alarm, warning and distress equipment fitted to the service’s sets and the local procedure before teaching or use.',
-    credit: 'Diagram: Crandall, Lundberg and Samuelson (US patent figure), via Wikimedia Commons, public domain. "PASS device" (Wikimedia Commons file).' }
+    credit: 'Diagram: Crandall, Lundberg and Samuelson (US patent figure), via Wikimedia Commons, public domain. "PASS device" (Wikimedia Commons file).' },
+
+  /* Reused operator-library photographs, re-captioned for the programme
+     courses (AFF-01 and Breathing Apparatus). Same files as the catalogue
+     entries above — no new images and no new rights questions. */
+  'aaff-a380': { src: 'media/a380.jpg',
+    alt: 'A large four-engine passenger aeroplane on a runway',
+    caption: 'A very large passenger aeroplane. Familiarisation with the largest types using your aerodrome sets the scale for everything else — confirm the actual types from the AIP and the operators, not from this picture.',
+    credit: 'Photograph: AM RISK AND TRAINING library' },
+  'aaff-turret': { src: 'media/pic00019.jpg',
+    alt: 'ARFF vehicle discharging a turret stream during a demonstration',
+    caption: 'A major tender discharging through its roof turret. The stream is the output of the whole system — agent, pump, plumbing and crew — and its performance is confirmed from appliance data and pre-incident planning, not from a photograph.',
+    credit: 'Photograph: AM RISK AND TRAINING library' },
+  'ba-line-team': { src: 'media/1-436-110-arff-3.jpg',
+    alt: 'Firefighters in protective gear working a line together toward a burning aircraft fuselage',
+    caption: 'A team working a line together in training. A hose line and a BA guideline are different tools for different jobs; what they share is that nobody works them alone and everyone knows who is on the other end.',
+    credit: 'Photograph: AM RISK AND TRAINING library' },
+  'ba-night-team': { src: 'media/art16-training-live-fire-night-033.jpg',
+    alt: 'Hose team silhouetted against fire at night during live-fire training',
+    caption: 'A team working in smoke and darkness at a night exercise. Breathing apparatus exists for exactly this condition; the discipline around it — pairs, control and communication — is what the procedure is protecting.',
+    credit: 'Photograph: AM RISK AND TRAINING library' },
+  'ba-control-crew': { src: 'media/57855928595-c8e01ad1-0cb4-48c9-8f7c-69a28696.jpg',
+    alt: 'ARFF crew gathered around a crew member reading from a document indoors',
+    caption: 'A crew briefing with a written record in hand. Entry control is a records job as much as a radio job: who went in, with what, when, and who is keeping count.',
+    credit: 'Photograph: AM RISK AND TRAINING library' },
+  'ba-entry-team': { src: 'media/fire-fighters-3.jpg',
+    alt: 'Three firefighters in proximity suits advancing together toward flames',
+    caption: 'An entry team advancing together. The team is the unit that enters, works and leaves — the entry control point tracks the team, not the individual.',
+    credit: 'Photograph: AM RISK AND TRAINING library' },
+  'aaff-hot-wheel': { src: 'media/screenshot-2019-06-14-21-04-15.jpg',
+    alt: 'Illustrative diagram of hot brake and tyre hazard zones around an aircraft wheel',
+    caption: 'An illustrative hot-wheel hazard diagram from a reference display. It is included for orientation only: the zones, distances and approach paths shown are unverified, and this draft does not establish an approach direction, a safe distance or a cooling method. Confirm all of that from the wheel and aircraft manufacturer and the approved SOP.',
+    credit: 'Photograph: AM RISK AND TRAINING library' },
+  'aaff-wheel-hazard': { src: 'media/screenshot-2019-06-14-21-04-22.jpg',
+    alt: 'Illustrative diagram marking rim hazard zones around a hot wheel',
+    caption: 'A second illustrative wheel-hazard diagram. Treat every zone boundary and approach path in it as unverified until checked against manufacturer data and the approved SOP; the lesson withholds operational distances deliberately.',
+    credit: 'Photograph: AM RISK AND TRAINING library' }
 
 };
 

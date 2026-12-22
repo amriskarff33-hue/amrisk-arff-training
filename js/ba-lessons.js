@@ -31,14 +31,16 @@
         'Oxygen is the vital gas for life support; nitrogen is described as largely inert in respiration; carbon dioxide is a respiratory stimulant produced by the body.',
         'Physiological and atmospheric limits must come from current controlled training and health guidance, not from a historical manual.'
       ],
-      detail: `{{photo:ba-scba-set}}
-        <p>The manual opens with a short explanation of respiration and the composition of inhaled and exhaled air, including several numerical rates and percentages. This draft keeps only the conceptual background. The numbers are withheld because they are unverified, may not match current guidance, and must not be memorised as operational limits. Confirm all physiological and atmospheric limits with the ATO and current occupational-health documents.</p>`
+      photos: ['ba-scba-set'],
+      detail: `<p>The manual opens with a short explanation of respiration and the composition of inhaled and exhaled air, including several numerical rates and percentages. This draft keeps only the conceptual background. The numbers are withheld because they are unverified, may not match current guidance, and must not be memorised as operational limits. Confirm all physiological and atmospheric limits with the ATO and current occupational-health documents.</p>`
     },
     {
       title: 'Purpose of breathing apparatus and circuit types',
       pages: 'p. 8',
       sections: 'Module 2 §§2.1–2.4',
       m: 20,
+      photos: ['ba-scba-set'],
+      videos: ['faa-intro-4'],
       points: [
         'The primary function of breathing apparatus is described as enabling a wearer to work in an atmosphere that would not otherwise support life.',
         'The manual distinguishes self-contained closed-circuit apparatus, where exhaled air is rebreathed after conditioning, from open-circuit compressed-air apparatus, where exhaled air passes to the atmosphere.',
@@ -60,8 +62,8 @@
         'A low-pressure warning device is an alert only; it does not replace the wearer’s responsibility to monitor the gauge and manage the work rate.',
         'Confirm gauge markings, warning devices and minimum starting pressure in the current ATO procedure; no donning or check procedure is taught here.'
       ],
-      detail: `{{photo:ba-scba-set}}
-        <p>The manual describes cylinders, gauges, a red warning zone and a low-pressure whistle, including a specific pressure and a stated remaining time. Those figures are withheld because they are safety-critical and unverified. The teaching point is that the gauge must be monitored and the warning treated as an alert, not as a time budget. Use the actual set’s manufacturer data and controlled procedure.</p>`
+      photos: ['ba-scba-set'],
+      detail: `<p>The manual describes cylinders, gauges, a red warning zone and a low-pressure whistle, including a specific pressure and a stated remaining time. Those figures are withheld because they are safety-critical and unverified. The teaching point is that the gauge must be monitored and the warning treated as an alert, not as a time budget. Use the actual set’s manufacturer data and controlled procedure.</p>`
     },
     {
       title: 'Reducing valves, demand valves and face masks',
@@ -75,14 +77,15 @@
         'Negative-pressure and positive-pressure operation are described conceptually; positive pressure is intended to reduce ingress of outside gases.',
         'Confirm the actual valve arrangement, mask type and performance from manufacturer data; this lesson gives no fitting, use or maintenance technique.'
       ],
-      detail: `{{photo:ba-scba-set}}
-        <p>The manual describes high-to-low pressure reduction, demand valves, face masks and the difference between negative- and positive-pressure operation. The numeric first-stage pressure figure is withheld. Treat the section as component awareness only; all fitting, testing and operational details belong to the controlled ATO programme and manufacturer instructions.</p>`
+      photos: ['ba-scba-set'],
+      detail: `<p>The manual describes high-to-low pressure reduction, demand valves, face masks and the difference between negative- and positive-pressure operation. The numeric first-stage pressure figure is withheld. Treat the section as component awareness only; all fitting, testing and operational details belong to the controlled ATO programme and manufacturer instructions.</p>`
     },
     {
       title: 'Guides, personal lines and BA identification tallies',
       pages: 'p. 11',
       sections: 'Module 5 §§5.1–5.2 and Figures 1.5–1.6',
       m: 20,
+      photos: ['ba-line-team'],
       points: [
         'The manual states that a guideline gives the first team a route out of a smoke-filled area and a route for other teams to follow.',
         'A personal line lets a wearer remain attached to the guideline while searching away from it; a short personal line may link team members.',
@@ -97,6 +100,7 @@
       pages: 'p. 12',
       sections: 'Module 6 §6.1 and Figures 1.7–1.8',
       m: 15,
+      photos: ['ba-line-team'],
       points: [
         'The manual describes two tally families: one for main guidelines and one for branch guidelines.',
         'Main guideline tallies are described as circular markers carrying letters so teams can identify a guideline.',
@@ -111,6 +115,7 @@
       pages: 'pp. 13–14',
       sections: 'Module 7 §7.1 and Figure 1.9',
       m: 20,
+      photos: ['ba-control-crew'],
       points: [
         'The manual describes branch-line tallies as markers for branches off a main guideline.',
         'It gives tally dimensions and a hole-coding system; those specifics are withheld pending SME and local confirmation.',
@@ -125,6 +130,7 @@
       pages: 'p. 15',
       sections: 'Module 8 §§8.1–8.2 and Figure 2.0',
       m: 20,
+      photos: ['ba-scba-set'],
       points: [
         'The manual introduces a BA main control board for recording information used by a BA Main Control Officer.',
         'It warns that oils and grease must not contact cylinders or their parts and that outlet threads should be protected from dirt and dust.',
@@ -139,6 +145,7 @@
       pages: 'p. 16',
       sections: 'Module 9 §§9.1 and working-duration tables',
       m: 25,
+      photos: ['ba-scba-set'],
       points: [
         'The manual defines full duration as the period from cylinder valve opening until the air supply is exhausted.',
         'Working duration is defined as the period from valve opening until the low-pressure warning operates; safety margin is the period while the warning is operating.',
@@ -153,6 +160,7 @@
       pages: 'pp. 17–18',
       sections: 'Module 10 §§10.1–10.4',
       m: 25,
+      photos: ['ba-control-crew'],
       points: [
         'At station level, the officer in charge is described as nominating BA wearers and entry control officers and ensuring equipment tests, records, defect handling and clean serviceable equipment.',
         'The manual describes eligibility after satisfactory basic training and supervised experience; confirm current ATO competency, medical and authorisation requirements before teaching.',
@@ -167,6 +175,7 @@
       pages: 'p. 19',
       sections: 'Module 11 §§11.1–11.2 and Figure 2.1',
       m: 20,
+      photos: ['ba-entry-team'],
       points: [
         'The manual says the number and location of entry control points depend on the size of the risk area, access points, wind direction, levels, site constraints and likely incident development.',
         'Stage I is described as the minimum level of control introduced when the decision to use BA is made.',
@@ -181,6 +190,7 @@
       pages: 'p. 20',
       sections: 'Module 12 §12.1',
       m: 25,
+      photos: ['ba-control-crew'],
       points: [
         'The manual outlines the purpose of Stage I entry control at a BA incident; the sequence of board setup and tally handling is withheld.',
         'It indicates that wearer identity, air-supply information and time information are recorded; the exact fields are withheld pending SME review.',
@@ -195,6 +205,7 @@
       pages: 'p. 21',
       sections: 'Module 13 §13.1',
       m: 25,
+      photos: ['ba-entry-team'],
       points: [
         'Stage II is described in the manual as adding supervision where operations are larger, protracted, use branch guidelines or use BA line communications.',
         'The source gives numeric thresholds for Stage II and staffing; those figures are withheld pending SME review.',
@@ -209,6 +220,7 @@
       pages: 'p. 22',
       sections: 'Module 14 §§14.1–14.2',
       m: 20,
+      photos: ['ba-control-crew'],
       points: [
         'The manual describes BA Main Control as a coordination function where multiple Stage II entry points or large numbers of wearers are involved.',
         'The officer in charge appoints a main control officer; the source’s minimum-rank and tabard details are withheld.',
@@ -230,14 +242,15 @@
         'Atmospheric monitoring, pre-use checks and acceptance criteria must come from the current ATO procedure, manufacturer data and service SOP.',
         'No pressure-test or donning procedure is taught in this draft.'
       ],
-      detail: `{{photo:ba-scba-set}}
-        <p>The manual combines compulsory-use atmospheres with high- and low-pressure apparatus checks. The numeric oxygen and pressure values are withheld because they are safety-critical and unverified. Keep only the hazard categories; confirm all monitoring, test and acceptance criteria through controlled documents before teaching.</p>`
+      photos: ['ba-scba-set'],
+      detail: `<p>The manual combines compulsory-use atmospheres with high- and low-pressure apparatus checks. The numeric oxygen and pressure values are withheld because they are safety-critical and unverified. Keep only the hazard categories; confirm all monitoring, test and acceptance criteria through controlled documents before teaching.</p>`
     },
     {
       title: 'Cleaning, disinfecting and operational hazards',
       pages: 'pp. 24–25',
       sections: 'Module 16 §§16.1–16.3',
       m: 25,
+      photos: ['ba-scba-set'],
       points: [
         'The manual describes cleaning and disinfecting the facepiece after use and warns that cleaning products and method must suit the equipment.',
         'The source gives a step-by-step cleaning sequence and disinfectant instructions; those steps are withheld pending SME and manufacturer review.',
@@ -259,14 +272,16 @@
         'Distress, emergency-team and line-communication procedures belong to the current AEP, SOP and practical training.',
         'No signal code or entrapped response technique is taught here.'
       ],
-      detail: `{{photo:ba-pass-device}}
-        <p>The manual describes an entrapped-procedure concept and provides a line-signal table. This draft keeps only the awareness that air management and distress signalling matter; the exact actions and the code are withheld because they are unverified and locally controlled. Confirm all distress and line signals through the ATO’s current procedure.</p>`
+      photos: ['ba-pass-device'],
+      detail: `<p>The manual describes an entrapped-procedure concept and provides a line-signal table. This draft keeps only the awareness that air management and distress signalling matter; the exact actions and the code are withheld because they are unverified and locally controlled. Confirm all distress and line signals through the ATO’s current procedure.</p>`
     },
     {
       title: 'Search and rescue awareness',
       pages: 'pp. 27–37',
       sections: 'Module 18 §§18.1–18.9 and Figures 2.2–3.11',
       m: 30,
+      photos: ['ba-night-team'],
+      videos: ['own-acsa1003-film'],
       points: [
         'The manual stresses establishing who was in a building, checking with occupants or managers, and not overlooking visitors, contractors and delivery personnel.',
         'It describes searching methodically, working in pairs and progressing from the point of greatest danger towards safety.',
@@ -298,7 +313,9 @@
         entry-control rules and search tactics are withheld. Use the current approved ATO
         procedure, manufacturer data, AEP and service SOP for any practical decision.</p>
         <h3>Source discussion</h3>
+        ${(lesson.photos || []).map((k) => '{{photo:' + k + '}}').join('')}
         <p>${lesson.detail}</p>
+        ${(lesson.videos || []).map((k) => '{{video:' + k + '}}').join('')}
         <div class="lesson-note"><strong>SME check before teaching.</strong>
         Verify the source and page reference, current terminology, equipment, thresholds
         and any withheld figures or instructions. Restore detailed procedures or quotations
