@@ -281,7 +281,6 @@
       sections: 'Module 18 §§18.1–18.9 and Figures 2.2–3.11',
       m: 30,
       photos: ['ba-night-team'],
-      videos: ['own-acsa1003-film'],
       points: [
         'The manual stresses establishing who was in a building, checking with occupants or managers, and not overlooking visitors, contractors and delivery personnel.',
         'It describes searching methodically, working in pairs and progressing from the point of greatest danger towards safety.',

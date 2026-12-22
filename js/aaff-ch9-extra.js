@@ -333,7 +333,6 @@ Object.assign(PROGRAMME_LESSONS['advanced-aircraft-firefighting'], {
     body: `
       <p class="caution"><strong>DRAFT — NOT APPROVED FOR OPERATIONAL USE.</strong> SME review and local approval are required. No shutdown, cowling opening or extinguishing method is prescribed.</p>
       
-      {{video:own-pilatus-approach}}
 <h3>Engine and APU context</h3>
       <p>Section 9.27 <em>(pp. 117–118)</em> discusses onboard fire protection, engine and APU fires, hot or burning liquids near cowlings, and tailpipe fire with possible burning liquid on the ground. Onboard systems, controls and APU location vary by aircraft; the figure's example should not be treated as a universal configuration. Figure 88 is cited, not shipped.</p>
       <h3>System claims require verification</h3>
